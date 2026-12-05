@@ -60,6 +60,9 @@ header.app{
   transition:background .18s,color .18s;white-space:nowrap;
 }
 .persona-toggle button[aria-pressed="true"]{background:var(--sage-chip);color:var(--forest)}
+.lang-toggle{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px;gap:2px;flex-shrink:0}
+.lang-toggle button{padding:5px 9px;border-radius:999px;font-size:.66rem;font-weight:800;color:#CBDCCF;letter-spacing:.05em}
+.lang-toggle button[aria-pressed="true"]{background:var(--sage-chip);color:var(--forest)}
 
 /* ---------- Tabs ---------- */
 nav.tabs{display:flex;gap:6px;max-width:560px;margin:10px auto 0}
@@ -261,25 +264,31 @@ footer.credits a{color:var(--forest);font-weight:700}
 
 <header class="app">
   <div class="header-row">
-    <div class="brand">🍃 BiteDecide <small>Calm Kitchen Planner</small></div>
-    <div class="persona-toggle" role="group" aria-label="Persona mode">
-      <button id="btn-persona-student" data-persona="student" aria-pressed="false">🎓 Student</button>
-      <button id="btn-persona-home" data-persona="home" aria-pressed="false">🍳 Home Dinner</button>
+    <div class="brand">🍃 BiteDecide <small data-i18n="brandSub">Calm Kitchen Planner</small></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btn-lang-en" data-lang="en" aria-pressed="true">EN</button>
+        <button id="btn-lang-bm" data-lang="bm" aria-pressed="false">BM</button>
+      </div>
+      <div class="persona-toggle" role="group" data-i18n-attr="aria-label:personaGroup" aria-label="Persona mode">
+        <button id="btn-persona-student" data-persona="student" aria-pressed="false" data-i18n="studentMode">🎓 Student</button>
+        <button id="btn-persona-home" data-persona="home" aria-pressed="false" data-i18n="homeMode">🍳 Home Dinner</button>
+      </div>
     </div>
   </div>
   <nav class="tabs" role="tablist" aria-label="Main sections">
-    <button role="tab" id="tab-decide" data-tab="decide" aria-selected="true"><span class="tab-emoji">✨</span>Decide</button>
-    <button role="tab" id="tab-pool" data-tab="pool" aria-selected="false"><span class="tab-emoji">🧺</span>Pantry &amp; Pool</button>
-    <button role="tab" id="tab-history" data-tab="history" aria-selected="false"><span class="tab-emoji">🔄</span>History &amp; Sync</button>
+    <button role="tab" id="tab-decide" data-tab="decide" aria-selected="true"><span class="tab-emoji">✨</span><span data-i18n="tabDecide">Decide</span></button>
+    <button role="tab" id="tab-pool" data-tab="pool" aria-selected="false"><span class="tab-emoji">🧺</span><span data-i18n="tabPool">Pantry &amp; Pool</span></button>
+    <button role="tab" id="tab-history" data-tab="history" aria-selected="false"><span class="tab-emoji">🔄</span><span data-i18n="tabHistory">History &amp; Sync</span></button>
   </nav>
 </header>
 
 <main id="main" aria-live="polite">
   <div class="sync-banner" id="sync-banner" role="alert">
-    <p>📲 This link carries shared BiteDecide data. Apply it to this device?</p>
+    <p data-i18n="syncAsk">📲 This link carries shared BiteDecide data. Apply it to this device?</p>
     <div style="display:flex;gap:8px">
-      <button class="btn btn-primary btn-sm" data-action="apply-link">Apply Link Data</button>
-      <button class="btn btn-ghost btn-sm" data-action="dismiss-link">Dismiss</button>
+      <button class="btn btn-primary btn-sm" data-action="apply-link" data-i18n="applyLink">Apply Link Data</button>
+      <button class="btn btn-ghost btn-sm" data-action="dismiss-link" data-i18n="dismissLink">Dismiss</button>
     </div>
   </div>
   <div id="tab-content"></div>
@@ -287,13 +296,13 @@ footer.credits a{color:var(--forest);font-weight:700}
 
 <div class="bottom-bar" id="bottom-bar">
   <div class="inner">
-    <button class="btn btn-primary" id="cta-main">✨ Decide for me</button>
-    <button class="btn btn-dark" id="cta-bracket">⚔️ 1v1</button>
+    <button class="btn btn-primary" id="cta-main"></button>
+    <button class="btn btn-dark" id="cta-bracket" data-i18n="ctaBracket">⚔️ 1v1</button>
   </div>
   <div class="match-count" id="match-count"></div>
 </div>
 
-<footer class="credits">BiteDecide · 100% client-side · your data never leaves this device · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">place data © OpenStreetMap</a></footer>
+<footer class="credits"><span data-i18n="footerText">BiteDecide · 100% client-side · your data never leaves this device ·</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" data-i18n="osmCredit">place data © OpenStreetMap</a></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -309,6 +318,267 @@ const RECIPE_CD_STUDENT = 72 * 3600 * 1000;  // 72h
 const RECIPE_CD_HOME    = 96 * 3600 * 1000;  // 96h
 const PROTEIN_CD        = 48 * 3600 * 1000;  // 48h
 const EPS_MAX = 10;
+
+/* ---------------- i18n (EN / Bahasa Melayu) ---------------- */
+const I18N = {
+  // header / tabs
+  brandSub:        { en:"Calm Kitchen Planner", bm:"Perancang Dapur Tenang" },
+  personaGroup:    { en:"Persona mode", bm:"Mod persona" },
+  studentMode:     { en:"🎓 Student", bm:"🎓 Pelajar" },
+  homeMode:        { en:"🍳 Home Dinner", bm:"🍳 Makan Malam" },
+  tabDecide:       { en:"Decide", bm:"Putuskan" },
+  tabPool:         { en:"Pantry & Pool", bm:"Pantri & Senarai" },
+  tabHistory:      { en:"History & Sync", bm:"Sejarah & Segerak" },
+
+  // sync banner
+  syncAsk:         { en:"📲 This link carries shared BiteDecide data. Apply it to this device?", bm:"📲 Pautan ini membawa data BiteDecide yang dikongsi. Gunakan pada peranti ini?" },
+  applyLink:       { en:"Apply Link Data", bm:"Gunakan Data Pautan" },
+  dismissLink:     { en:"Dismiss", bm:"Ketepikan" },
+
+  // CTA bar
+  ctaStudent:      { en:"✨ Decide for me", bm:"✨ Putuskan untuk saya" },
+  ctaHome:         { en:"🔥 Find Dinner", bm:"🔥 Cari Makan Malam" },
+  ctaBracket:      { en:"⚔️ 1v1", bm:"⚔️ 1v1" },
+  matchReady:      { en:"ready", bm:"sedia" },
+  matchEmpty:      { en:"⚠️ Empty pool — clear a filter or two", bm:"⚠️ Senarai kosong — longgarkan satu dua penapis" },
+
+  // student funnel
+  studentTitle:    { en:"✨ What & Where to Eat", bm:"✨ Apa & Ke Mana Makan" },
+  studentSub:      { en:"Settle it in 15 seconds. Pick an entry mode, then tap at most 3 filters.", bm:"Selesaikan dalam 15 saat. Pilih mod, kemudian ketik paling banyak 3 penapis." },
+  entryWhat:       { en:"🍳 Decide What", bm:"🍳 Putuskan Apa" },
+  entryWhere:      { en:"📍 Decide Where", bm:"📍 Putuskan Ke Mana" },
+  entryBoth:       { en:"🎲 Decide Both", bm:"🎲 Kedua-duanya" },
+  fEffort:         { en:"Effort", bm:"Kesungguhan" },
+  fBudget:         { en:"Budget", bm:"Bajet" },
+  fVibe:           { en:"Vibe", bm:"Suasana" },
+  eNoCook:         { en:"🥣 No-Cook", bm:"🥣 Tanpa Masak" },
+  eDormPrep:       { en:"🍳 15-Min Dorm", bm:"🍳 15 Minit Asrama" },
+  eWalkOut:        { en:"🚶 Walk Out", bm:"🚶 Keluar Berjalan" },
+  eDelivery:       { en:"🛵 Delivery", bm:"🛵 Penghantaran" },
+  vSpicy:          { en:"🌶️ Spicy", bm:"🌶️ Pedas" },
+  vSoupy:          { en:"🍜 Soupy", bm:"🍜 Berkuah" },
+  vLight:          { en:"🥗 Light", bm:"🥗 Ringan" },
+  vHeavy:          { en:"🍛 Heavy", bm:"🍛 Berat" },
+  locTitle:        { en:"📍 Location", bm:"📍 Lokasi" },
+  locSub:          { en:"Use GPS or jump to a saved campus pin. Places are scored by walk distance.", bm:"Guna GPS atau pilih pin kampus tersimpan. Tempat dinilai mengikut jarak berjalan." },
+  useGps:          { en:"🛰️ Use My GPS", bm:"🛰️ Guna GPS Saya" },
+  pinLabel:        { en:"Campus pin", bm:"Pin kampus" },
+  radiusLabel:     { en:"Search radius", bm:"Jejari carian" },
+  r500:            { en:"500 m (quick hop)", bm:"500 m (lompat pantas)" },
+  r1000:           { en:"1 km (10-min walk)", bm:"1 km (jalan 10 minit)" },
+  r2500:           { en:"2.5 km (proper stroll)", bm:"2.5 km (bersantai)" },
+  poolCount:       { en:"in the pool", bm:"dalam senarai" },
+  candidate:       { en:"candidate", bm:"pilihan" },
+  candidates:      { en:"candidates", bm:"pilihan" },
+
+  // home funnel
+  fridgeTitle:     { en:"🧺 Fridge Check-In", bm:"🧺 Semak Peti Sejuk" },
+  fridgeSub:       { en:"Tap what you have. Flag wilting greens or thawed meat with 🔥 — recipes that use them get boosted.", bm:"Ketik apa yang ada. Tanda sayur layu atau daging cair dengan 🔥 — resipi yang menggunakannya akan dipertingkat." },
+  catProteins:     { en:"Proteins", bm:"Protein" },
+  catVeggies:      { en:"Veggies & Pantry Staples", bm:"Sayur & Stok Pantri" },
+  useSoonTitle:    { en:"1-Ingredient-Away Recipes", bm:"Resipi Kurang 1 Bahan" },
+  useSoonDesc:     { en:"Include dinners missing at most 1 item, with a grocery text to share.", bm:"Sertakan makan malam yang kurang paling banyak 1 bahan, dengan teks beli-belah untuk dikongsi." },
+  useSoonSw:       { en:"Allow 1-ingredient-away recipes", bm:"Benarkan resipi kurang 1 bahan" },
+  funnelTitle:     { en:"🍳 Kitchen & Family Funnel", bm:"🍳 Penapis Dapur & Keluarga" },
+  funnelSub:       { en:"Three taps, then let the planner do the thinking.", bm:"Tiga ketikan, biar perancang yang berfikir." },
+  fMethod:         { en:"Time & Method", bm:"Masa & Kaedah" },
+  fTaste:          { en:"Household Taste", bm:"Selera Keluarga" },
+  fFormat:         { en:"Meal Format", bm:"Format Hidangan" },
+  mExpress:        { en:"⚡ 15-Min Express", bm:"⚡ Pantas 15 Minit" },
+  mWeeknight:      { en:"🌙 30-Min Weeknight", bm:"🌙 30 Minit Malam" },
+  mOnePot:         { en:"🍲 One-Pot / Air Fryer", bm:"🍲 Satu Periuk / Air Fryer" },
+  mWeekend:        { en:"🕐 Weekend Project", bm:"🕐 Projek Hujung Minggu" },
+  tMild:           { en:"🧒 Kid-Friendly / Mild", bm:"🧒 Sesuai Kanak-Kanak / Lembut" },
+  tSpicy:          { en:"🌶️ Spicy", bm:"🌶️ Pedas" },
+  tLight:          { en:"🥗 Light & Healthy", bm:"🥗 Ringan & Sihat" },
+  tHearty:         { en:"🤤 Hearty Comfort", bm:"🤤 Kenyang Selesa" },
+  fmtSingle:       { en:"🍚 Single-Dish Meal", bm:"🍚 Hidangan Tunggal" },
+  fmtSet:          { en:"🥢 Balanced Dinner Set", bm:"🥢 Set Makan Seimbang" },
+  dinnerIdeas:     { en:"dinner ideas in the pool", bm:"idea makan malam dalam senarai" },
+
+  // result card
+  tonightPick:     { en:"✨ Tonight's Pick", bm:"✨ Pilihan Malam Ini" },
+  tonightDinner:   { en:"🍲 Tonight's Dinner", bm:"🍲 Makan Malam Ini" },
+  budgetPill:      { en:"budget", bm:"bajet" },
+  allInPantry:     { en:"✅ All in pantry", bm:"✅ Semua di pantri" },
+  allInFridge:     { en:"✅ All in fridge", bm:"✅ Semua di peti sejuk" },
+  usesUseSoon:     { en:"🔥 Uses", bm:"🔥 Guna" },
+  missing:         { en:"· missing", bm:"· tiada" },
+  openInMaps:      { en:"🗺️ Open in Google Maps", bm:"🗺️ Buka di Google Maps" },
+  onCd:            { en:"⏳ On cooldown — recently logged (score −60)", bm:"⏳ Dalam tempoh sejok — baru direkod (mata −60)" },
+  groceryAway:     { en:"🛒 One ingredient away:", bm:"🛒 Kurang satu bahan:" },
+  shareGrocery:    { en:"📋 Share Grocery Text", bm:"📋 Kongsi Teks Beli-Belah" },
+  pairedSide:      { en:"🥢 Paired Side", bm:"🥢 Sampingan Berpasangan" },
+  inFridge:        { en:"✅ in fridge", bm:"✅ di peti sejuk" },
+  logEaten:        { en:"✅ Log as Eaten", bm:"✅ Rekod sebagai Dimakan" },
+  logDinner:       { en:"🍲 Log Dinner (apply cooldowns)", bm:"🍲 Rekod Makan Malam (guna tempoh sejok)" },
+  vetoReroll:      { en:"🚫 Veto & Re-roll", bm:"🚫 Veto & Pilih Semula" },
+  differentPick:   { en:"↺ Different Pick", bm:"↺ Pilihan Lain" },
+  vetoAsk:         { en:"Why veto it?", bm:"Kenapa veto?" },
+  vFar:            { en:"📍 Too far / missing items", bm:"📍 Terlalu jauh / bahan tiada" },
+  vPricey:         { en:"💰 Too pricey / too much prep", bm:"💰 Terlalu mahal / terlalu banyak kerja" },
+  vVibe:           { en:"🌀 Wrong vibe / not in the mood", bm:"🌀 Suasana salah / tak ada mood" },
+
+  // bracket
+  bracketTitle:    { en:"⚔️ Pass-the-Phone Bracket", bm:"⚔️ Bracket Hantar Telefon" },
+  bracketLeft:     { en:"left", bm:"tinggal" },
+  bracketSub:      { en:"Hand the phone over — tap tonight's favorite.", bm:"Hantar telefon — ketik kegemangan malam ini." },
+  tapAdvance:      { en:"TAP TO ADVANCE →", bm:"KETIK UNTUK MARA →" },
+  bye:             { en:"— bye —", bm:"— lepas —" },
+  champion:        { en:"🏆 Champion decided!", bm:"🏆 Juara diputuskan!" },
+
+  // pool tab
+  pantryTitle:     { en:"🧺 Student Pantry", bm:"🧺 Pantri Pelajar" },
+  pantrySub:       { en:"What's in your dorm stash? Recipes score higher when everything's on hand.", bm:"Apa ada dalam simpanan asrama? Resipi mendapat mata lebih tinggi bila semua ada." },
+  addPlaceholder:  { en:"Add e.g. Canned Tuna", bm:"Tambah cth. Tin Tuna" },
+  addBtn:          { en:"Add", bm:"Tambah" },
+  poolTitle:       { en:"🎓 My Dishes & Places", bm:"🎓 Hidangan & Tempat Saya" },
+  poolSub:         { en:"Your personal pool: dorm recipes and favorite campus spots.", bm:"Senarai peribadi: resipi asrama dan tempat kegemaran kampus." },
+  addDishPlace:    { en:"➕ Add dish or place", bm:"➕ Tambah hidangan atau tempat" },
+  recipeTitle:     { en:"🍳 My Recipe Book", bm:"🍳 Buku Resipi Saya" },
+  recipeSub:       { en:"Mains drive the protein rotation; sides pair into balanced dinner sets.", bm:"Hidangan utama memacu putaran protein; sampingan berpasangan jadi set seimbang." },
+  addRecipe:       { en:"➕ Add recipe", bm:"➕ Tambah resipi" },
+  main:            { en:"main", bm:"utama" },
+  side:            { en:"side", bm:"sampingan" },
+  editBtn:         { en:"Edit", bm:"Sunting" },
+  deleteBtn:       { en:"Delete", bm:"Padam" },
+  cdRecipe:        { en:"❄️ recipe", bm:"❄️ resipi" },
+  cdHours:         { en:"h cooldown", bm:"j sejok" },
+  editing:         { en:"✏️ Editing", bm:"✏️ Menyunting" },
+  mainRole:        { en:"🍛 Main", bm:"🍛 Utama" },
+  sideRole:        { en:"🥬 Side", bm:"🥬 Sampingan" },
+
+  // forms
+  fName:           { en:"Name", bm:"Nama" },
+  fType:           { en:"Type", bm:"Jenis" },
+  fDish:           { en:"🍳 Dish (cook/make)", bm:"🍳 Hidangan (masak)" },
+  fPlace:          { en:"📍 Place (eat out)", bm:"📍 Tempat (makan luar)" },
+  fBudget:         { en:"Budget", bm:"Bajet" },
+  fEffortL:        { en:"Effort", bm:"Kesungguhan" },
+  fVibeL:          { en:"Vibe", bm:"Suasana" },
+  fBestTime:       { en:"Best time", bm:"Masa terbaik" },
+  fAnyTime:        { en:"Any time", bm:"Bila-bila masa" },
+  fBreakfast:      { en:"Breakfast", bm:"Sarapan" },
+  fLunch:          { en:"Lunch", bm:"Makan tengah hari" },
+  fDinner:         { en:"Dinner", bm:"Makan malam" },
+  fCoords:         { en:"Place lat,lng (optional)", bm:"Lat,lng tempat (pilihan)" },
+  fIngredients:    { en:"Ingredients (comma separated)", bm:"Bahan (asing dengan koma)" },
+  fTip:            { en:"Tip / description", bm:"Tip / penerangan" },
+  fSteps:          { en:"Steps", bm:"Langkah" },
+  fRole:           { en:"Role", bm:"Peranan" },
+  fProtein:        { en:"Protein", bm:"Protein" },
+  fMethodL:        { en:"Method", bm:"Kaedah" },
+  fDuration:       { en:"Duration (mins)", bm:"Tempoh (minit)" },
+  fTasteL:         { en:"Taste", bm:"Selera" },
+  addToPool:       { en:"Add to pool", bm:"Tambah ke senarai" },
+  saveChanges:     { en:"Save changes", bm:"Simpan perubahan" },
+
+  // history tab
+  logTitle:        { en:"🔄 Meal & Dinner Log", bm:"🔄 Rekod Makan & Makan Malam" },
+  logSub:          { en:"Every logged meal powers the anti-boredom cooldowns.", bm:"Setiap rekod memacu tempoh sejok anti-bosan." },
+  nothingLogged:   { en:"Nothing logged yet. Decide something delicious first ✨", bm:"Belum ada rekod. Putuskan sesuatu yang sedap dahulu ✨" },
+  studentLbl:      { en:"Student", bm:"Pelajar" },
+  homeLbl:         { en:"Home Dinner", bm:"Makan Malam" },
+  proteinLbl:      { en:"protein:", bm:"protein:" },
+  removeBtn:       { en:"Remove", bm:"Buang" },
+  cdTitle:         { en:"❄️ Active Cooldowns", bm:"❄️ Tempoh Sejok Aktif" },
+  cdSub:           { en:"Automatically refreshed as time passes.", bm:"Dikemas kini secara automatik masa berlalu." },
+  noCd:            { en:"No cooldowns — everything is fair game tonight.", bm:"Tiada sejok — semuanya bebas malam ini." },
+  cdRecipeFull:    { en:"recipe cooldown ·", bm:"sejok resipi ·" },
+  cdLeft:          { en:"h left (−60)", bm:"j tinggal (−60)" },
+  cdProteinFull:   { en:"protein rotation ·", bm:"putaran protein ·" },
+  cdProteinLeft:   { en:"h left (−45)", bm:"j tinggal (−45)" },
+  cdRecencyFull:   { en:"recency cooldown ·", bm:"sejok kebaruan ·" },
+  syncTitle:       { en:"🔗 Zero-Backend Sync", bm:"🔗 Segerak Tanpa Pelayan" },
+  syncSub:         { en:"Move your setup between devices with a link or a JSON file. Nothing touches a server.", bm:"Alih tetapan anda antara peranti dengan pautan atau fail JSON. Tiada data ke pelayan." },
+  genLink:         { en:"🔗 Copy Share Link", bm:"🔗 Salin Pautan Kongsi" },
+  exportJson:      { en:"⬇️ Export .json", bm:"⬇️ Eksport .json" },
+  importFile:      { en:"⬆️ Import file", bm:"⬆️ Import fail" },
+  pasteJson:       { en:"📋 Paste JSON backup", bm:"📋 Tampal sandaran JSON" },
+  pastePlaceholder:{ en:"Paste your JSON backup here", bm:"Tampar sandaran JSON di sini" },
+  restorePaste:    { en:"Restore from paste", bm:"Pulihkan dari tampalan" },
+  dangerTitle:     { en:"🧹 Danger Zone", bm:"🧹 Zon Bahaya" },
+  dangerSub:       { en:"Reset everything back to the seed data.", bm:"Set semula semuanya ke data asal." },
+  resetAll:        { en:"Reset all data", bm:"Set semula semua data" },
+
+  // footer
+  footerText:      { en:"BiteDecide · 100% client-side · your data never leaves this device ·", bm:"BiteDecide · 100% di pelayar · data anda tidak keluar dari peranti ini ·" },
+  osmCredit:       { en:"place data © OpenStreetMap", bm:"data tempat © OpenStreetMap" },
+
+  // toasts
+  toastNoMatch:    { en:"No matches — loosen a filter 🙈", bm:"Tiada padanan — longgarkan penapis 🙈" },
+  toastNoMatchHome:{ en:"No matches — check filters or add to the fridge 🧺", bm:"Tiada padanan — semak penapis atau tambah ke peti sejuk 🧺" },
+  toastLoggedS:    { en:"✅ Logged — 72h cooldown applied", bm:"✅ Direkod — sejok 72j digunakan" },
+  toastLoggedH:    { en:"🍲 Dinner logged — cooldowns applied, fridge updated", bm:"🍲 Makan malam direkod — sejok digunakan, peti sejuk dikemas kini" },
+  toastGroceryOk:  { en:"📋 Grocery text copied — send it to someone!", bm:"📋 Teks beli-belah disalin — hantarkan kepada seseorang!" },
+  toastGroceryFail:{ en:"Copy failed — here it is:", bm:"Salinan gagal — ini dia:" },
+  toastLinkOk:     { en:"🔗 Share link copied — open it on your phone", bm:"🔗 Pautan kongsi disalin — buka di telefon anda" },
+  toastLinkApplied:{ en:"📲 Link data applied to this device", bm:"📲 Data pautan digunakan pada peranti ini" },
+  toastExport:     { en:"⬇️ Backup downloaded", bm:"⬇️ Sandaran dimuat turun" },
+  toastRestored:   { en:"✅ Restored from", bm:"✅ Dipulihkan dari" },
+  toastBadJson:    { en:"⚠️ That doesn't look like a BiteDecide backup", bm:"⚠️ Ini bukan sandaran BiteDecide" },
+  toastRemoved:    { en:"Removed from pool", bm:"Dibuang dari senarai" },
+  toastRecipeDel:  { en:"Recipe deleted", bm:"Resipi dipadam" },
+  toastSaved:      { en:"✏️ Saved", bm:"✏️ Disimpan" },
+  toastAdded:      { en:"➕ Added to pool", bm:"➕ Ditambah ke senarai" },
+  toastRecipeSaved:{ en:"✏️ Recipe saved", bm:"✏️ Resipi disimpan" },
+  toastRecipeAdded:{ en:"➕ Recipe added", bm:"➕ Resipi ditambah" },
+  toastReset:      { en:"♻️ Reset complete", bm:"♻️ Set semula selesai" },
+  toastBracketOne: { en:"Only one candidate — here it is ✨", bm:"Hanya satu pilihan — ini dia ✨" },
+  toastNoCand:     { en:"No candidates to bracket — loosen a filter", bm:"Tiada calon untuk bracket — longgarkan penapis" },
+  toastStorage:    { en:"⚠️ Could not save to localStorage", bm:"⚠️ Tidak dapat simpan ke localStorage" },
+
+  // loc status
+  stFinding:       { en:"Finding you…", bm:"Mencari lokasi anda…" },
+  stGpsActive:     { en:"🛰️ GPS active", bm:"🛰️ GPS aktif" },
+  stUsingPin:      { en:"📍 Using pin:", bm:"📍 Guna pin:" },
+  stGpsDenied:     { en:"⚠️ Permission denied — using campus pin", bm:"⚠️ Kebenaran ditolak — guna pin kampus" },
+  stGpsUnavail:    { en:"⚠️ GPS unavailable — using campus pin", bm:"⚠️ GPS tiada — guna pin kampus" },
+  stGpsNotSup:     { en:"⚠️ GPS not supported — using campus pin", bm:"⚠️ GPS tidak disokong — guna pin kampus" },
+  stDiscovering:   { en:"🛰️ GPS locked — discovering nearby food…", bm:"🛰️ GPS diperoleh — mencari makanan berdekatan…" },
+  stOverpassDown:  { en:"⚠️ Overpass unreachable — showing cached & saved spots", bm:"⚠️ Overpass tidak dapat dihubungi — papar tempat cache & tersimpan" },
+  stCached:        { en:"📦 Loaded", bm:"📦 Dimuat" },
+  stNearbyCached:  { en:"nearby spots (cached)", bm:"tempat berdekatan (cache)" },
+  stFound:         { en:"🌐 Found", bm:"🌐 Ditemui" },
+  stNearby:        { en:"nearby spots", bm:"tempat berdekatan" },
+
+  // grocery text (dynamic)
+  groceryMsg:      { en:"Hi! Could you pick up {list} on the way home for dinner tonight? 🛒", bm:"Hai! Boleh beli {list} dalam perjalanan pulang untuk makan malam malam ini? 🛒" },
+  // misc dynamic
+  justNow:         { en:"just now", bm:"baru sahaja" },
+  mAgo:            { en:"m ago", bm:"m lalu" },
+  hAgo:            { en:"h ago", bm:"j lalu" },
+  dAgo:            { en:"d ago", bm:"h lalu" },
+  walk:            { en:"walk", bm:"jalan" }
+};
+
+let lang = (function(){
+  try{ return localStorage.getItem("bitedecide_lang") || "en"; }catch(e){ return "en"; }
+})();
+function t(key, vars){
+  const e = I18N[key];
+  let s = e ? (e[lang] || e.en) : key;
+  if(vars) Object.keys(vars).forEach(k => { s = s.replace("{" + k + "}", vars[k]); });
+  return s;
+}
+function setLang(l){
+  lang = l;
+  try{ localStorage.setItem("bitedecide_lang", l); }catch(e){}
+  renderLangChrome();
+  render();
+}
+function renderLangChrome(){
+  document.querySelectorAll("#btn-lang-en, #btn-lang-bm").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  // static data-i18n spans / aria-labels
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-attr]").forEach(el => {
+    el.dataset.i18nAttr.split(",").forEach(pair => {
+      const [attr, key] = pair.split(":");
+      el.setAttribute(attr, t(key));
+    });
+  });
+}
 
 /* ---------------- Seed data ---------------- */
 const PINS = {
@@ -382,27 +652,27 @@ const ING_CATALOG = {
 };
 
 const EFFORTS = [
-  { v:"no-cook",    label:"🥣 No-Cook" },
-  { v:"dorm-prep",  label:"🍳 15-Min Dorm" },
-  { v:"walk-out",   label:"🚶 Walk Out" },
-  { v:"delivery",   label:"🛵 Delivery" }
+  { v:"no-cook",    key:"eNoCook" },
+  { v:"dorm-prep",  key:"eDormPrep" },
+  { v:"walk-out",   key:"eWalkOut" },
+  { v:"delivery",   key:"eDelivery" }
 ];
-const BUDGETS = [ { v:"$", label:"$" }, { v:"$$", label:"$$" }, { v:"$$$", label:"$$$" } ];
+const BUDGETS = [ { v:"$", key:null }, { v:"$$", key:null }, { v:"$$$", key:null } ];
 const VIBES   = [
-  { v:"spicy", label:"🌶️ Spicy" }, { v:"soupy", label:"🍜 Soupy" },
-  { v:"light", label:"🥗 Light" },  { v:"heavy", label:"🍛 Heavy" }
+  { v:"spicy", key:"vSpicy" }, { v:"soupy", key:"vSoupy" },
+  { v:"light", key:"vLight" }, { v:"heavy", key:"vHeavy" }
 ];
 const METHODS = [
-  { v:"15m-express",  label:"⚡ 15-Min Express" },
-  { v:"30m-weeknight",label:"🌙 30-Min Weeknight" },
-  { v:"one-pot",      label:"🍲 One-Pot / Air Fryer" },
-  { v:"weekend",      label:"🕐 Weekend Project" }
+  { v:"15m-express",   key:"mExpress" },
+  { v:"30m-weeknight", key:"mWeeknight" },
+  { v:"one-pot",       key:"mOnePot" },
+  { v:"weekend",       key:"mWeekend" }
 ];
 const TASTES = [
-  { v:"mild",   label:"🧒 Kid-Friendly / Mild" },
-  { v:"spicy",  label:"🌶️ Spicy" },
-  { v:"light",  label:"🥗 Light & Healthy" },
-  { v:"hearty", label:"🤤 Hearty Comfort" }
+  { v:"mild",   key:"tMild" },
+  { v:"spicy",  key:"tSpicy" },
+  { v:"light",  key:"tLight" },
+  { v:"hearty", key:"tHearty" }
 ];
 
 /* ---------------- State ---------------- */
@@ -443,7 +713,7 @@ function load(){
 }
 function save(){
   try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
-  catch(e){ toast("⚠️ Could not save to localStorage"); }
+  catch(e){ toast(t("toastStorage")); }
 }
 
 /* ---------------- Utils ---------------- */
@@ -456,11 +726,11 @@ function toast(msg, ms=2600){
 }
 function timeAgo(ts){
   const m = Math.floor((Date.now()-ts)/60000);
-  if(m < 1) return "just now";
-  if(m < 60) return m + "m ago";
+  if(m < 1) return t("justNow");
+  if(m < 60) return m + "m " + t("mAgo").replace(" ago","");
   const h = Math.floor(m/60);
-  if(h < 24) return h + "h ago";
-  return Math.floor(h/24) + "d ago";
+  if(h < 24) return h + "h " + t("hAgo").replace(" ago","");
+  return Math.floor(h/24) + "d " + t("dAgo").replace(" ago","");
 }
 function hoursLeft(ts, cdMs){
   const left = (ts + cdMs) - Date.now();
@@ -668,7 +938,7 @@ function startSession(persona){
 }
 function doStudentSpin(){
   const pool = buildStudentPool();
-  if(!pool.length){ toast("No matches — loosen a filter 🙈"); render(); return; }
+  if(!pool.length){ toast(t("toastNoMatch")); render(); return; }
   startSession("student");
   const pick = weightedPick(pool);
   ui.session.result = pick;
@@ -676,7 +946,7 @@ function doStudentSpin(){
 }
 function doHomeSpin(){
   const mains = buildHomePool("main");
-  if(!mains.length){ toast("No matches — check filters or add to the fridge 🧺"); render(); return; }
+  if(!mains.length){ toast(t("toastNoMatchHome")); render(); return; }
   startSession("home");
   const pick = weightedPick(mains);
   const side = ui.home.format === "set" ? pairSide(pick) : null;
@@ -716,7 +986,7 @@ function logStudent(item){
   });
   state.history = state.history.slice(0, 60);
   save(); render();
-  toast("✅ Logged — 72h cooldown applied");
+  toast(t("toastLoggedS"));
 }
 function logHome(main, side){
   const now = Date.now();
@@ -732,7 +1002,7 @@ function logHome(main, side){
   state.useSoonItems = state.useSoonItems.filter(i => !consumed.has(i));
   if(ui.session) ui.session = null;
   save(); render();
-  toast("🍲 Dinner logged — cooldowns applied, fridge updated");
+  toast(t("toastLoggedH"));
 }
 /* 1v1 bracket (FR-11) */
 function startBracket(){
@@ -744,8 +1014,8 @@ function startBracket(){
     persona = "home";
     seeds = buildHomePool("main"); // balanced set: bracket the mains, pair the side at the end
   }
-  if(!seeds.length){ toast("No candidates to bracket — loosen a filter"); return; }
-  if(seeds.length === 1){ toast("Only one candidate — here it is ✨"); }
+  if(!seeds.length){ toast(t("toastNoCand")); return; }
+  if(seeds.length === 1){ toast(t("toastBracketOne")); }
   seeds = seeds.slice().sort((a,b) => b.score - a.score).slice(0, 8);
   // shuffle for fair seeding
   for(let i = seeds.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [seeds[i],seeds[j]]=[seeds[j],seeds[i]]; }
@@ -775,7 +1045,7 @@ function bracketChoose(pick, other){
       ui.session.result = champion;
     }
     render();
-    toast("🏆 Champion decided!");
+    toast(t("champion"));
   }else{
     render();
   }
@@ -783,13 +1053,12 @@ function bracketChoose(pick, other){
 
 /* ---------------- Grocery text (FR-08) ---------------- */
 function groceryText(missing){
-  const list = missing.join(", ");
-  return "Hi! Could you pick up " + list + " on the way home for dinner tonight? 🛒";
+  return t("groceryMsg", { list: missing.join(", ") });
 }
 async function shareGrocery(missing){
   const msg = groceryText(missing);
   const ok = await copyText(msg);
-  toast(ok ? "📋 Grocery text copied — send it to someone!" : "Copy failed — here it is:\n" + msg, 4200);
+  toast(ok ? t("toastGroceryOk") : t("toastGroceryFail") + "\n" + msg, 4200);
 }
 
 /* ---------------- Google Maps deep link (FR-06) ---------------- */
@@ -811,9 +1080,9 @@ function render(){
 }
 
 /* ----- Decide tab ----- */
-function pillGroup(list, sel, action, label){
+function pillGroup(list, sel, action){
   return '<div class="pill-row">' + list.map(p =>
-    `<button class="pill" data-action="${action}" data-v="${p.v}" aria-pressed="${sel.includes(p.v)}">${p.label}</button>`
+    `<button class="pill" data-action="${action}" data-v="${p.v}" aria-pressed="${sel.includes(p.v)}">${p.key ? t(p.key) : p.v}</button>`
   ).join("") + '</div>';
 }
 function renderDecide(root){
@@ -840,51 +1109,51 @@ function studentDecideHTML(){
       `<option value="${k}" ${state.activePinKey===k && !state.liveCoords ? "selected":""}>${esc(p.label)}</option>`).join("");
     loc = `
     <div class="card">
-      <h2>📍 Location</h2>
-      <div class="sub">Use GPS or jump to a saved campus pin. Places are scored by walk distance.</div>
+      <h2>${t("locTitle")}</h2>
+      <div class="sub">${t("locSub")}</div>
       <div style="display:flex;gap:8px;margin-bottom:10px">
-        <button class="btn btn-dark btn-sm" data-action="use-gps" style="flex:1">🛰️ Use My GPS</button>
-        <select id="pin-select" style="flex:1" aria-label="Campus pin">${pinOpts}</select>
+        <button class="btn btn-dark btn-sm" data-action="use-gps" style="flex:1">${t("useGps")}</button>
+        <select id="pin-select" style="flex:1" aria-label="${t("pinLabel")}">${pinOpts}</select>
       </div>
       <div class="field-row">
         <div class="field">
-          <label>Search radius</label>
-          <select id="radius-select" aria-label="Radius">
-            <option value="500" ${f.radius===500?"selected":""}>500 m (quick hop)</option>
-            <option value="1000" ${f.radius===1000?"selected":""}>1 km (10-min walk)</option>
-            <option value="2500" ${f.radius===2500?"selected":""}>2.5 km (proper stroll)</option>
+          <label>${t("radiusLabel")}</label>
+          <select id="radius-select" aria-label="${t("radiusLabel")}">
+            <option value="500" ${f.radius===500?"selected":""}>${t("r500")}</option>
+            <option value="1000" ${f.radius===1000?"selected":""}>${t("r1000")}</option>
+            <option value="2500" ${f.radius===2500?"selected":""}>${t("r2500")}</option>
           </select>
         </div>
       </div>
       <div class="loc-status">${
-        f.locLoading ? '<span class="spinner"></span> Finding you…'
+        f.locLoading ? '<span class="spinner"></span> ' + t("stFinding")
         : f.locStatus ? esc(f.locStatus)
         : state.liveCoords
-          ? `🛰️ GPS active (${state.liveCoords.lat.toFixed(4)}, ${state.liveCoords.lng.toFixed(4)})`
-          : "📍 Using pin: " + esc(PINS[state.activePinKey].label)
+          ? `${t("stGpsActive")} (${state.liveCoords.lat.toFixed(4)}, ${state.liveCoords.lng.toFixed(4)})`
+          : t("stUsingPin") + " " + esc(PINS[state.activePinKey].label)
       }</div>
     </div>`;
   }
   return `
   <div class="card">
-    <h2>✨ What &amp; Where to Eat</h2>
-    <div class="sub">Settle it in 15 seconds. Pick an entry mode, then tap at most 3 filters.</div>
-    <div class="segmented" role="group" aria-label="Entry mode" style="margin-bottom:14px">
-      <button data-action="student-entry" data-v="what" aria-pressed="${f.entry==='what'}">🍳 Decide What</button>
-      <button data-action="student-entry" data-v="where" aria-pressed="${f.entry==='where'}">📍 Decide Where</button>
-      <button data-action="student-entry" data-v="both" aria-pressed="${f.entry==='both'}">🎲 Decide Both</button>
+    <h2>${t("studentTitle")}</h2>
+    <div class="sub">${t("studentSub")}</div>
+    <div class="segmented" role="group" aria-label="${t("studentTitle")}" style="margin-bottom:14px">
+      <button data-action="student-entry" data-v="what" aria-pressed="${f.entry==='what'}">${t("entryWhat")}</button>
+      <button data-action="student-entry" data-v="where" aria-pressed="${f.entry==='where'}">${t("entryWhere")}</button>
+      <button data-action="student-entry" data-v="both" aria-pressed="${f.entry==='both'}">${t("entryBoth")}</button>
     </div>
-    <div class="section-label">Effort</div>
+    <div class="section-label">${t("fEffort")}</div>
     ${pillGroup(EFFORTS, f.effortSel, "student-effort")}
-    <div class="section-label">Budget</div>
+    <div class="section-label">${t("fBudget")}</div>
     ${pillGroup(BUDGETS, f.budgetSel, "student-budget")}
-    <div class="section-label">Vibe</div>
+    <div class="section-label">${t("fVibe")}</div>
     ${pillGroup(VIBES, f.vibeSel, "student-vibe")}
   </div>
   ${loc}
   <div id="pool-guard"></div>
   <div class="match-note" style="text-align:center;font-size:.74rem;color:var(--ink-2);font-weight:700;margin-bottom:12px">
-    ${pool.length} candidate${pool.length===1?"":"s"} in the pool
+    ${pool.length} ${t(pool.length===1 ? "candidate" : "candidates")} ${t("poolCount")}
   </div>`;
 }
 function homeDecideHTML(){
@@ -894,38 +1163,38 @@ function homeDecideHTML(){
   const chipGroup = items => items.map(i =>
     `<span class="chip-wrap">
       <button class="chip" data-action="toggle-fridge" data-v="${esc(i)}" aria-checked="${fridgeSet.has(i)}">${esc(i)}</button>
-      ${fridgeSet.has(i) ? `<button class="flame" data-action="toggle-usesoon" data-v="${esc(i)}" aria-checked="${useSoonSet.has(i)}" title="Flag as Use Soon (perishable)">🔥</button>` : ""}
+      ${fridgeSet.has(i) ? `<button class="flame" data-action="toggle-usesoon" data-v="${esc(i)}" aria-checked="${useSoonSet.has(i)}" title="${t("usesUseSoon")} 🔥">🔥</button>` : ""}
     </span>`).join("");
   const mainsCount = buildHomePool("main").length;
   return `
   <div class="card">
-    <h2>🧺 Fridge Check-In</h2>
-    <div class="sub">Tap what you have. Flag wilting greens or thawed meat with 🔥 — recipes that use them get boosted.</div>
-    <div class="section-label">Proteins</div>
+    <h2>${t("fridgeTitle")}</h2>
+    <div class="sub">${t("fridgeSub")}</div>
+    <div class="section-label">${t("catProteins")}</div>
     <div class="chip-grid">${chipGroup(ING_CATALOG.proteins)}</div>
-    <div class="section-label">Veggies &amp; Pantry Staples</div>
+    <div class="section-label">${t("catVeggies")}</div>
     <div class="chip-grid">${chipGroup(ING_CATALOG.veggies)}</div>
     <div class="switch-row" style="margin-top:12px">
-      <span><span class="lbl">1-Ingredient-Away Recipes</span>
-        <span class="desc">Include dinners missing at most 1 item, with a grocery text to share.</span></span>
-      <button class="switch" role="switch" aria-checked="${state.allowOneMissing}" aria-label="Allow 1-ingredient-away recipes" data-action="toggle-one-missing"></button>
+      <span><span class="lbl">${t("useSoonTitle")}</span>
+        <span class="desc">${t("useSoonDesc")}</span></span>
+      <button class="switch" role="switch" aria-checked="${state.allowOneMissing}" aria-label="${t("useSoonSw")}" data-action="toggle-one-missing"></button>
     </div>
   </div>
   <div class="card">
-    <h2>🍳 Kitchen &amp; Family Funnel</h2>
-    <div class="sub">Three taps, then let the planner do the thinking.</div>
-    <div class="section-label">Time &amp; Method</div>
+    <h2>${t("funnelTitle")}</h2>
+    <div class="sub">${t("funnelSub")}</div>
+    <div class="section-label">${t("fMethod")}</div>
     ${pillGroup(METHODS, f.methodSel, "home-method")}
-    <div class="section-label">Household Taste</div>
+    <div class="section-label">${t("fTaste")}</div>
     ${pillGroup(TASTES, f.tasteSel, "home-taste")}
-    <div class="section-label">Meal Format</div>
-    <div class="segmented" role="group" aria-label="Meal format">
-      <button data-action="home-format" data-v="single" aria-pressed="${f.format==='single'}">🍚 Single-Dish Meal</button>
-      <button data-action="home-format" data-v="set" aria-pressed="${f.format==='set'}">🥢 Balanced Dinner Set</button>
+    <div class="section-label">${t("fFormat")}</div>
+    <div class="segmented" role="group" aria-label="${t("fFormat")}">
+      <button data-action="home-format" data-v="single" aria-pressed="${f.format==='single'}">${t("fmtSingle")}</button>
+      <button data-action="home-format" data-v="set" aria-pressed="${f.format==='set'}">${t("fmtSet")}</button>
     </div>
   </div>
   <div class="match-note" style="text-align:center;font-size:.74rem;color:var(--ink-2);font-weight:700;margin-bottom:12px">
-    ${mainsCount} dinner idea${mainsCount===1?"":"s"} in the pool
+    ${mainsCount} ${t("dinnerIdeas")}
   </div>`;
 }
 
@@ -940,34 +1209,34 @@ function studentResultHTML(r){
   const it = r.item;
   const pills = [];
   if(it.kind === "dish" && it.effort === "dorm-prep") pills.push(`<span class="meta-pill">⏱️ 15m</span>`);
-  if(r.dist != null) pills.push(`<span class="meta-pill num">📍 ${r.dist >= 1000 ? (r.dist/1000).toFixed(1)+"km" : r.dist+"m"} · ${r.walkMins}m walk</span>`);
-  pills.push(`<span class="meta-pill">${esc(it.budget)} budget</span>`);
-  if(it.vibe !== "any") pills.push(`<span class="meta-pill">${esc(it.vibe)}</span>`);
+  if(r.dist != null) pills.push(`<span class="meta-pill num">📍 ${r.dist >= 1000 ? (r.dist/1000).toFixed(1)+"km" : r.dist+"m"} · ${r.walkMins}m ${t("walk")}</span>`);
+  pills.push(`<span class="meta-pill">${esc(it.budget)} ${t("budgetPill")}</span>`);
+  if(it.vibe !== "any") pills.push(`<span class="meta-pill">${t("v" + cap(it.vibe))}</span>`);
   const useSoonHit = (it.ingredients||[]).some(i => state.useSoonItems.includes(i));
-  if(useSoonHit) pills.push(`<span class="meta-pill warn">🔥 Uses Use-Soon item</span>`);
-  if(r.missing.length === 0 && (it.ingredients||[]).length) pills.push(`<span class="meta-pill">✅ All in pantry</span>`);
+  if(useSoonHit) pills.push(`<span class="meta-pill warn">🔥 ${t("usesUseSoon")} ${t("catProteins") === "Protein" ? "Use-Soon item" : "bahan Use-Soon"}</span>`);
+  if(r.missing.length === 0 && (it.ingredients||[]).length) pills.push(`<span class="meta-pill">${t("allInPantry")}</span>`);
 
   let ings = "";
   if((it.ingredients||[]).length){
     ings = `<div class="ing-row">${it.ingredients.map(i =>
-      `<span class="ing ${r.missing.includes(i) ? "missing" : ""}">${esc(i)}${r.missing.includes(i) ? " · missing" : ""}</span>`).join("")}</div>`;
+      `<span class="ing ${r.missing.includes(i) ? "missing" : ""}">${esc(i)}${r.missing.includes(i) ? " " + t("missing") : ""}</span>`).join("")}</div>`;
   }
   const mapLink = it.kind === "place"
-    ? `<a class="meta-pill map" href="${mapsUrl(r)}" target="_blank" rel="noopener">🗺️ Open in Google Maps</a>` : "";
+    ? `<a class="meta-pill map" href="${mapsUrl(r)}" target="_blank" rel="noopener">${t("openInMaps")}</a>` : "";
   const onCd = it.lastEatenAt && Date.now()-it.lastEatenAt < RECIPE_CD_STUDENT;
   return `
   <div class="card result-card">
-    <span class="winner-tag">✨ Tonight's Pick</span>
+    <span class="winner-tag">${t("tonightPick")}</span>
     <div class="result-title">${esc(it.name)}</div>
     <div class="meta-pills">${pills.join("")}</div>
     ${it.prepTip ? `<div class="prep-tip">${esc(it.prepTip)}</div>` : ""}
     ${ings}
     <div class="meta-pills">${mapLink}</div>
-    ${onCd ? `<div class="meta-pills"><span class="meta-pill warn">⏳ On cooldown — recently logged (score −60)</span></div>` : ""}
+    ${onCd ? `<div class="meta-pills"><span class="meta-pill warn">${t("onCd")}</span></div>` : ""}
     <div class="result-actions">
-      <button class="btn btn-dark btn-sm" data-action="log-student">✅ Log as Eaten</button>
-      <button class="btn btn-ghost btn-sm" data-action="veto-open">🚫 Veto &amp; Re-roll</button>
-      <button class="btn btn-ghost btn-sm" data-action="clear-session">↺ Different Pick</button>
+      <button class="btn btn-dark btn-sm" data-action="log-student">${t("logEaten")}</button>
+      <button class="btn btn-ghost btn-sm" data-action="veto-open">${t("vetoReroll")}</button>
+      <button class="btn btn-ghost btn-sm" data-action="clear-session">${t("differentPick")}</button>
     </div>
     ${ui.session.vetoOpen ? vetoReasonsHTML() : ""}
   </div>`;
@@ -977,25 +1246,25 @@ function homeResultHTML(r){
   const side = r.pairedSide;
   const pills = [`<span class="meta-pill num">⏱️ ${it.durationMins}m</span>`];
   const useSoonHits = (it.ingredients||[]).filter(i => state.useSoonItems.includes(i));
-  if(useSoonHits.length) pills.push(`<span class="meta-pill warn">🔥 Uses ${esc(useSoonHits.join(", "))}</span>`);
-  if(r.missing.length === 0 && (it.ingredients||[]).length) pills.push(`<span class="meta-pill">✅ All in fridge</span>`);
+  if(useSoonHits.length) pills.push(`<span class="meta-pill warn">🔥 ${t("usesUseSoon")} ${esc(useSoonHits.join(", "))}</span>`);
+  if(r.missing.length === 0 && (it.ingredients||[]).length) pills.push(`<span class="meta-pill">${t("allInFridge")}</span>`);
   const ingRow = list => `<div class="ing-row">${list.map(i =>
-    `<span class="ing ${r.missing.includes(i) ? "missing" : ""}">${esc(i)}${r.missing.includes(i) ? " · missing" : ""}</span>`).join("")}</div>`;
+    `<span class="ing ${r.missing.includes(i) ? "missing" : ""}">${esc(i)}${r.missing.includes(i) ? " " + t("missing") : ""}</span>`).join("")}</div>`;
   const grocery = r.missing.length === 1
     ? `<div style="background:rgba(217,155,38,.12);border:1px solid rgba(217,155,38,.4);border-radius:12px;padding:12px;margin-bottom:12px">
-         <div style="font-size:.78rem;font-weight:700;margin-bottom:6px">🛒 One ingredient away: ${esc(r.missing[0])}</div>
-         <button class="btn btn-primary btn-sm" data-action="share-grocery">📋 Share Grocery Text</button>
+         <div style="font-size:.78rem;font-weight:700;margin-bottom:6px">${t("groceryAway")} ${esc(r.missing[0])}</div>
+         <button class="btn btn-primary btn-sm" data-action="share-grocery">${t("shareGrocery")}</button>
        </div>` : "";
   const sideHtml = side ? `
     <div class="side-card">
-      <h4>🥢 Paired Side</h4>
+      <h4>${t("pairedSide")}</h4>
       <div class="nm">${esc(side.item.name)}</div>
-      <div class="lr-meta"><span class="num">⏱️ ${side.item.durationMins}m</span>${side.missing.length ? `<span class="cd-badge">missing ${esc(side.missing.join(", "))}</span>` : "✅ in fridge"}</div>
+      <div class="lr-meta"><span class="num">⏱️ ${side.item.durationMins}m</span>${side.missing.length ? `<span class="cd-badge">${t("missing").replace("· ","")} ${esc(side.missing.join(", "))}</span>` : t("inFridge")}</div>
       <div class="prep-tip" style="margin-top:8px;margin-bottom:0">${esc(side.item.steps)}</div>
     </div>` : "";
   return `
   <div class="card result-card">
-    <span class="winner-tag">🍲 Tonight's Dinner</span>
+    <span class="winner-tag">${t("tonightDinner")}</span>
     <div class="result-title">${esc(it.name)}</div>
     <div class="meta-pills">${pills.join("")}</div>
     ${grocery}
@@ -1003,43 +1272,43 @@ function homeResultHTML(r){
     ${ingRow(it.ingredients || [])}
     ${sideHtml}
     <div class="result-actions" style="margin-top:12px">
-      <button class="btn btn-primary btn-sm" data-action="log-home">🍲 Log Dinner (apply cooldowns)</button>
-      <button class="btn btn-ghost btn-sm" data-action="veto-open">🚫 Veto &amp; Re-roll</button>
-      <button class="btn btn-ghost btn-sm" data-action="clear-session">↺ Different Pick</button>
+      <button class="btn btn-primary btn-sm" data-action="log-home">${t("logDinner")}</button>
+      <button class="btn btn-ghost btn-sm" data-action="veto-open">${t("vetoReroll")}</button>
+      <button class="btn btn-ghost btn-sm" data-action="clear-session">${t("differentPick")}</button>
     </div>
     ${ui.session.vetoOpen ? vetoReasonsHTML() : ""}
   </div>`;
 }
 function vetoReasonsHTML(){
   return `
-  <div class="veto-reasons" role="group" aria-label="Veto reason">
-    <div style="font-size:.7rem;font-weight:800;color:var(--terra);text-transform:uppercase;letter-spacing:.1em">Why veto it?</div>
-    <button data-action="veto" data-v="far_missing">📍 Too far / missing items</button>
-    <button data-action="veto" data-v="pricey_prep">💰 Too pricey / too much prep</button>
-    <button data-action="veto" data-v="vibe">🌀 Wrong vibe / not in the mood</button>
+  <div class="veto-reasons" role="group" aria-label="${t("vetoAsk")}">
+    <div style="font-size:.7rem;font-weight:800;color:var(--terra);text-transform:uppercase;letter-spacing:.1em">${t("vetoAsk")}</div>
+    <button data-action="veto" data-v="far_missing">${t("vFar")}</button>
+    <button data-action="veto" data-v="pricey_prep">${t("vPricey")}</button>
+    <button data-action="veto" data-v="vibe">${t("vVibe")}</button>
   </div>`;
 }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 
 /* ----- bracket ----- */
 function bracketHTML(){
   const b = ui.session.bracket;
   const pairs = bracketPairs();
   const total = b.seeds.length;
-  const roundSize = pairs.length;
   const card = c => {
-    if(!c) return `<div class="bracket-card" style="opacity:.5;align-items:center;justify-content:center"><span style="font-size:.72rem;color:var(--ink-2);font-weight:700">— bye —</span></div>`;
+    if(!c) return `<div class="bracket-card" style="opacity:.5;align-items:center;justify-content:center"><span style="font-size:.72rem;color:var(--ink-2);font-weight:700">${t("bye")}</span></div>`;
     const meta = [];
     if(ui.session.persona === "student"){
-      if(c.dist != null) meta.push(`<span class="num">📍 ${c.dist}m · ${c.walkMins}m walk</span>`);
+      if(c.dist != null) meta.push(`<span class="num">📍 ${c.dist}m · ${c.walkMins}m ${t("walk")}</span>`);
       meta.push(`<span>${esc(c.item.budget)}</span>`);
-      if(c.item.vibe !== "any") meta.push(`<span>${esc(c.item.vibe)}</span>`);
+      if(c.item.vibe !== "any") meta.push(`<span>${t("v" + cap(c.item.vibe))}</span>`);
     }else{
       meta.push(`<span class="num">⏱️ ${c.item.durationMins}m</span><span>${esc(c.item.primaryProtein)}</span>`);
-      if(c.missing.length) meta.push(`<span class="cd-badge">missing ${c.missing.length}</span>`);
+      if(c.missing.length) meta.push(`<span class="cd-badge">${t("missing").replace("· ","")} ${c.missing.length}</span>`);
     }
     return `<button class="bracket-card" data-action="bracket-pick" data-id="${esc(c.item.id)}">
       <span class="bc-name">${esc(c.item.name)}</span>
-      <span><span class="bc-meta">${meta.join("")}</span><span class="pick-hint">TAP TO ADVANCE →</span></span>
+      <span><span class="bc-meta">${meta.join("")}</span><span class="pick-hint">${t("tapAdvance")}</span></span>
     </button>`;
   };
   // show only the first unresolved pair; a sole survivor auto-resolves
@@ -1047,8 +1316,8 @@ function bracketHTML(){
   if(!pair){ setTimeout(() => bracketChoose(pairs[0][0], null), 0); return ""; }
   return `
   <div class="card">
-    <div class="bracket-round">⚔️ Pass-the-Phone Bracket · ${total} left</div>
-    <div class="sub" style="font-size:.74rem;color:var(--ink-2);margin-bottom:12px">Hand the phone over — tap tonight's favorite.</div>
+    <div class="bracket-round">${t("bracketTitle")} · ${total} ${t("bracketLeft")}</div>
+    <div class="sub" style="font-size:.74rem;color:var(--ink-2);margin-bottom:12px">${t("bracketSub")}</div>
     <div class="bracket-pair">
       ${card(pair[0])}
       ${card(pair[1])}
@@ -1062,11 +1331,11 @@ function updateBottomBar(){
   if(ui.tab !== "decide"){ bar.classList.remove("visible"); return; }
   bar.classList.add("visible");
   const pool = state.activePersona === "student" ? buildStudentPool().length : buildHomePool("main").length;
-  $("#cta-main").innerHTML = state.activePersona === "student" ? "✨ Decide for me" : "🔥 Find Dinner";
+  $("#cta-main").innerHTML = state.activePersona === "student" ? t("ctaStudent") : t("ctaHome");
   $("#cta-bracket").style.display = pool >= 2 ? "" : "none";
   $("#match-count").textContent = pool === 0
-    ? "⚠️ Empty pool — clear a filter or two"
-    : pool + " candidate" + (pool===1?"":"s") + " ready";
+    ? t("matchEmpty")
+    : pool + " " + t(pool===1 ? "candidate" : "candidates") + " " + t("matchReady");
 }
 
 /* ----- Pool tab ----- */
@@ -1076,34 +1345,34 @@ function renderPool(root){
   if(persona === "student"){
     html += `
     <div class="card">
-      <h2>🧺 Student Pantry</h2>
-      <div class="sub">What's in your dorm stash? Recipes score higher when everything's on hand.</div>
+      <h2>${t("pantryTitle")}</h2>
+      <div class="sub">${t("pantrySub")}</div>
       <div class="chip-grid" style="margin-bottom:12px">
         ${state.studentPantry.map(i => `<span class="chip-wrap"><span class="chip" aria-checked="true">${esc(i)}</span>
-          <button class="flame" data-action="del-pantry" data-v="${esc(i)}" title="Remove" style="display:inline-flex;background:rgba(200,90,50,.1);color:var(--terra);border:1px solid rgba(200,90,50,.3)">✕</button></span>`).join("") || '<span class="empty-note" style="width:100%">Pantry is empty — add your staples below.</span>'}
+          <button class="flame" data-action="del-pantry" data-v="${esc(i)}" title="${t("deleteBtn")}" style="display:inline-flex;background:rgba(200,90,50,.1);color:var(--terra);border:1px solid rgba(200,90,50,.3)">✕</button></span>`).join("") || `<span class="empty-note" style="width:100%">—</span>`}
       </div>
       <form data-form="add-pantry" style="display:flex;gap:8px">
-        <input type="text" name="item" placeholder="Add e.g. Canned Tuna" aria-label="New pantry item" required>
-        <button class="btn btn-dark btn-sm" type="submit">Add</button>
+        <input type="text" name="item" placeholder="${t("addPlaceholder")}" aria-label="${t("addPlaceholder")}" required>
+        <button class="btn btn-dark btn-sm" type="submit">${t("addBtn")}</button>
       </form>
     </div>
     <div class="card">
-      <h2>🎓 My Dishes &amp; Places</h2>
-      <div class="sub">Your personal pool: dorm recipes and favorite campus spots.</div>
+      <h2>${t("poolTitle")}</h2>
+      <div class="sub">${t("poolSub")}</div>
       ${studentItemsList()}
       <details class="editor">
-        <summary>➕ Add dish or place</summary>
+        <summary>${t("addDishPlace")}</summary>
         ${studentItemForm(null)}
       </details>
     </div>`;
   }else{
     html += `
     <div class="card">
-      <h2>🍳 My Recipe Book</h2>
-      <div class="sub">Mains drive the protein rotation; sides pair into balanced dinner sets.</div>
+      <h2>${t("recipeTitle")}</h2>
+      <div class="sub">${t("recipeSub")}</div>
       ${homeRecipeList()}
       <details class="editor">
-        <summary>➕ Add recipe</summary>
+        <summary>${t("addRecipe")}</summary>
         ${homeRecipeForm(null)}
       </details>
     </div>`;
@@ -1112,64 +1381,70 @@ function renderPool(root){
 }
 function cdChipForStudent(it){
   const h = it.lastEatenAt ? hoursLeft(it.lastEatenAt, RECIPE_CD_STUDENT) : null;
-  return h ? `<span class="cd-badge">❄️ ${h}h cooldown</span>` : "";
+  return h ? `<span class="cd-badge">❄️ ${h}${t("cdHours")}</span>` : "";
 }
 function studentItemsList(){
-  if(!state.studentItems.length) return '<div class="empty-note">Nothing here yet — add your first dish or place.</div>';
+  if(!state.studentItems.length) return `<div class="empty-note">—</div>`;
   return state.studentItems.map(it => `
     <div class="list-row">
       <div class="lr-main">
         <div class="lr-name">${it.kind === "place" ? "📍 " : "🍳 "}${esc(it.name)} ${cdChipForStudent(it)}</div>
         <div class="lr-meta">
           <span>${esc(it.budget)}</span>
-          <span>${esc(it.effort)}</span>
-          ${it.vibe !== "any" ? `<span>${esc(it.vibe)}</span>` : ""}
-          ${it.mealTime !== "any" ? `<span>${esc(it.mealTime)}</span>` : ""}
+          <span>${effortLabel(it.effort)}</span>
+          ${it.vibe !== "any" ? `<span>${t("v" + cap(it.vibe))}</span>` : ""}
+          ${it.mealTime !== "any" ? `<span>${mealTimeLabel(it.mealTime)}</span>` : ""}
           ${(it.ingredients||[]).length ? `<span>· ${esc((it.ingredients||[]).join(", "))}</span>` : ""}
         </div>
       </div>
       <div class="lr-actions">
-        <button data-action="edit-item" data-id="${esc(it.id)}">Edit</button>
-        <button class="del" data-action="del-item" data-id="${esc(it.id)}">Delete</button>
+        <button data-action="edit-item" data-id="${esc(it.id)}">${t("editBtn")}</button>
+        <button class="del" data-action="del-item" data-id="${esc(it.id)}">${t("deleteBtn")}</button>
       </div>
     </div>`).join("") +
     `<div id="edit-item-slot"></div>`;
+}
+function effortLabel(v){
+  return { "no-cook":t("eNoCook"), "dorm-prep":t("eDormPrep"), "walk-out":t("eWalkOut"), "delivery":t("eDelivery") }[v] || v;
+}
+function mealTimeLabel(v){
+  return { breakfast:t("fBreakfast"), lunch:t("fLunch"), dinner:t("fDinner") }[v] || v;
 }
 function studentItemForm(existing){
   const it = existing || { name:"", kind:"dish", effort:"dorm-prep", budget:"$", vibe:"any", mealTime:"any", ingredients:"", prepTip:"", lat:"", lng:"" };
   const opt = (v,l,cur) => `<option value="${v}" ${cur===v?"selected":""}>${l}</option>`;
   return `
   <form data-form="save-item" data-id="${esc(it.id||"")}">
-    <div class="field"><label>Name</label><input type="text" name="name" value="${esc(it.name)}" required></div>
+    <div class="field"><label>${t("fName")}</label><input type="text" name="name" value="${esc(it.name)}" required></div>
     <div class="field-row">
-      <div class="field"><label>Type</label><select name="kind">
-        ${opt("dish","🍳 Dish (cook/make)",it.kind)}${opt("place","📍 Place (eat out)",it.kind)}
+      <div class="field"><label>${t("fType")}</label><select name="kind">
+        ${opt("dish",t("fDish"),it.kind)}${opt("place",t("fPlace"),it.kind)}
       </select></div>
-      <div class="field"><label>Budget</label><select name="budget">
+      <div class="field"><label>${t("fBudget")}</label><select name="budget">
         ${opt("$","$",it.budget)}${opt("$$","$$",it.budget)}${opt("$$$","$$$",it.budget)}
       </select></div>
     </div>
     <div class="field-row">
-      <div class="field"><label>Effort</label><select name="effort">
-        ${opt("no-cook","No-Cook",it.effort)}${opt("dorm-prep","15-Min Dorm",it.effort)}${opt("walk-out","Walk Out",it.effort)}${opt("delivery","Delivery",it.effort)}
+      <div class="field"><label>${t("fEffortL")}</label><select name="effort">
+        ${opt("no-cook",t("eNoCook"),it.effort)}${opt("dorm-prep",t("eDormPrep"),it.effort)}${opt("walk-out",t("eWalkOut"),it.effort)}${opt("delivery",t("eDelivery"),it.effort)}
       </select></div>
-      <div class="field"><label>Vibe</label><select name="vibe">
-        ${opt("any","Any",it.vibe)}${opt("spicy","Spicy",it.vibe)}${opt("soupy","Soupy",it.vibe)}${opt("light","Light",it.vibe)}${opt("heavy","Heavy",it.vibe)}
+      <div class="field"><label>${t("fVibeL")}</label><select name="vibe">
+        ${opt("any",lang==="bm"?"Bebas":"Any",it.vibe)}${opt("spicy",t("vSpicy"),it.vibe)}${opt("soupy",t("vSoupy"),it.vibe)}${opt("light",t("vLight"),it.vibe)}${opt("heavy",t("vHeavy"),it.vibe)}
       </select></div>
     </div>
     <div class="field-row">
-      <div class="field"><label>Best time</label><select name="mealTime">
-        ${opt("any","Any time",it.mealTime)}${opt("breakfast","Breakfast",it.mealTime)}${opt("lunch","Lunch",it.mealTime)}${opt("dinner","Dinner",it.mealTime)}
+      <div class="field"><label>${t("fBestTime")}</label><select name="mealTime">
+        ${opt("any",t("fAnyTime"),it.mealTime)}${opt("breakfast",t("fBreakfast"),it.mealTime)}${opt("lunch",t("fLunch"),it.mealTime)}${opt("dinner",t("fDinner"),it.mealTime)}
       </select></div>
-      <div class="field"><label>Place lat,lng (optional)</label><input type="text" name="coords" value="${it.lat!=null?it.lat+","+it.lng:""}" placeholder="3.1408, 101.6932"></div>
+      <div class="field"><label>${t("fCoords")}</label><input type="text" name="coords" value="${it.lat!=null?it.lat+","+it.lng:""}" placeholder="3.1408, 101.6932"></div>
     </div>
-    <div class="field"><label>Ingredients (comma separated)</label><input type="text" name="ingredients" value="${esc((it.ingredients||[]).join(", "))}" placeholder="Eggs, Rice"></div>
-    <div class="field"><label>Tip / description</label><input type="text" name="prepTip" value="${esc(it.prepTip||"")}"></div>
-    <button class="btn btn-primary btn-sm" type="submit">${existing ? "Save changes" : "Add to pool"}</button>
+    <div class="field"><label>${t("fIngredients")}</label><input type="text" name="ingredients" value="${esc((it.ingredients||[]).join(", "))}" placeholder="Eggs, Rice"></div>
+    <div class="field"><label>${t("fTip")}</label><input type="text" name="prepTip" value="${esc(it.prepTip||"")}"></div>
+    <button class="btn btn-primary btn-sm" type="submit">${existing ? t("saveChanges") : t("addToPool")}</button>
   </form>`;
 }
 function homeRecipeList(){
-  if(!state.homeRecipes.length) return '<div class="empty-note">Recipe book is empty — add your first dinner idea.</div>';
+  if(!state.homeRecipes.length) return `<div class="empty-note">—</div>`;
   const rows = state.homeRecipes.map(r => {
     const cdR = r.lastCookedAt ? hoursLeft(r.lastCookedAt, RECIPE_CD_HOME) : null;
     const cdP = r.primaryProtein && state.history.some(h => h.persona==="home" && h.protein===r.primaryProtein && Date.now()-h.timestamp < PROTEIN_CD) ? hoursLeft(
@@ -1178,24 +1453,30 @@ function homeRecipeList(){
     <div class="list-row">
       <div class="lr-main">
         <div class="lr-name">${r.role === "main" ? "🍛" : "🥬"} ${esc(r.name)}
-          ${cdR ? `<span class="cd-badge">❄️ recipe ${cdR}h</span>` : ""}
+          ${cdR ? `<span class="cd-badge">${t("cdRecipe")} ${cdR}h</span>` : ""}
           ${cdP ? `<span class="cd-badge">🍳 ${esc(r.primaryProtein)} ${cdP}h</span>` : ""}
         </div>
         <div class="lr-meta">
-          <span>${r.role === "main" ? "main · " + esc(r.primaryProtein||"") : "side"}</span>
+          <span>${r.role === "main" ? t("main") + " · " + esc(r.primaryProtein||"") : t("side")}</span>
           <span class="num">⏱️ ${r.durationMins}m</span>
-          <span>${esc(r.method)}</span>
-          <span>${esc(r.taste)}</span>
+          <span>${methodLabel(r.method)}</span>
+          <span>${tasteLabel(r.taste)}</span>
           <span>· ${esc((r.ingredients||[]).join(", "))}</span>
         </div>
       </div>
       <div class="lr-actions">
-        <button data-action="edit-recipe" data-id="${esc(r.id)}">Edit</button>
-        <button class="del" data-action="del-recipe" data-id="${esc(r.id)}">Delete</button>
+        <button data-action="edit-recipe" data-id="${esc(r.id)}">${t("editBtn")}</button>
+        <button class="del" data-action="del-recipe" data-id="${esc(r.id)}">${t("deleteBtn")}</button>
       </div>
     </div>`;
   }).join("");
   return rows + '<div id="edit-recipe-slot"></div>';
+}
+function methodLabel(v){
+  return { "15m-express":t("mExpress").replace(/^[^ ]+ /,""), "30m-weeknight":t("mWeeknight").replace(/^[^ ]+ /,""), "one-pot":t("mOnePot").replace(/^[^ ]+ /,""), "weekend":t("mWeekend").replace(/^[^ ]+ /,"") }[v] || v;
+}
+function tasteLabel(v){
+  return { mild:t("tMild"), spicy:t("tSpicy"), light:t("tLight"), hearty:t("tHearty") }[v] || v;
 }
 function homeRecipeForm(existing){
   const r = existing || { name:"", role:"main", primaryProtein:"Chicken", method:"30m-weeknight", durationMins:30, taste:"mild", ingredients:"", steps:"" };
@@ -1203,24 +1484,24 @@ function homeRecipeForm(existing){
   const proteins = ["Chicken","Fish","Beef","Eggs","Tofu","Minced Pork","Pork Ribs","Pork","Lamb","Seafood"];
   return `
   <form data-form="save-recipe" data-id="${esc(r.id||"")}">
-    <div class="field"><label>Name</label><input type="text" name="name" value="${esc(r.name)}" required></div>
+    <div class="field"><label>${t("fName")}</label><input type="text" name="name" value="${esc(r.name)}" required></div>
     <div class="field-row">
-      <div class="field"><label>Role</label><select name="role">${opt("main","🍛 Main",r.role)}${opt("side","🥬 Side",r.role)}</select></div>
-      <div class="field"><label>Protein</label><select name="primaryProtein">${proteins.map(p=>opt(p,p,r.primaryProtein||"")).join("")}</select></div>
+      <div class="field"><label>${t("fRole")}</label><select name="role">${opt("main",t("mainRole"),r.role)}${opt("side",t("sideRole"),r.role)}</select></div>
+      <div class="field"><label>${t("fProtein")}</label><select name="primaryProtein">${proteins.map(p=>opt(p,p,r.primaryProtein||"")).join("")}</select></div>
     </div>
     <div class="field-row">
-      <div class="field"><label>Method</label><select name="method">
-        ${opt("15m-express","15-Min Express",r.method)}${opt("30m-weeknight","30-Min Weeknight",r.method)}
-        ${opt("one-pot","One-Pot / Air Fryer",r.method)}${opt("weekend","Weekend Project",r.method)}
+      <div class="field"><label>${t("fMethodL")}</label><select name="method">
+        ${opt("15m-express",t("mExpress"),r.method)}${opt("30m-weeknight",t("mWeeknight"),r.method)}
+        ${opt("one-pot",t("mOnePot"),r.method)}${opt("weekend",t("mWeekend"),r.method)}
       </select></div>
-      <div class="field"><label>Duration (mins)</label><input type="number" name="durationMins" min="5" max="240" value="${r.durationMins}" required></div>
+      <div class="field"><label>${t("fDuration")}</label><input type="number" name="durationMins" min="5" max="240" value="${r.durationMins}" required></div>
     </div>
-    <div class="field"><label>Taste</label><select name="taste">
-      ${opt("mild","Kid-Friendly / Mild",r.taste)}${opt("spicy","Spicy",r.taste)}${opt("light","Light & Healthy",r.taste)}${opt("hearty","Hearty Comfort",r.taste)}
+    <div class="field"><label>${t("fTasteL")}</label><select name="taste">
+      ${opt("mild",t("tMild"),r.taste)}${opt("spicy",t("tSpicy"),r.taste)}${opt("light",t("tLight"),r.taste)}${opt("hearty",t("tHearty"),r.taste)}
     </select></div>
-    <div class="field"><label>Ingredients (comma separated)</label><input type="text" name="ingredients" value="${esc((r.ingredients||[]).join(", "))}" placeholder="Chicken, Garlic & Ginger" required></div>
-    <div class="field"><label>Steps</label><textarea name="steps" style="font-family:inherit;font-size:.8rem">${esc(r.steps||"")}</textarea></div>
-    <button class="btn btn-primary btn-sm" type="submit">${existing ? "Save changes" : "Add recipe"}</button>
+    <div class="field"><label>${t("fIngredients")}</label><input type="text" name="ingredients" value="${esc((r.ingredients||[]).join(", "))}" placeholder="Chicken, Garlic & Ginger" required></div>
+    <div class="field"><label>${t("fSteps")}</label><textarea name="steps" style="font-family:inherit;font-size:.8rem">${esc(r.steps||"")}</textarea></div>
+    <button class="btn btn-primary btn-sm" type="submit">${existing ? t("saveChanges") : t("addToPool")}</button>
   </form>`;
 }
 
@@ -1236,58 +1517,58 @@ function renderHistory(root){
   const cdS = state.studentItems.filter(it => it.lastEatenAt && hoursLeft(it.lastEatenAt, RECIPE_CD_STUDENT));
   root.innerHTML = `
   <div class="card">
-    <h2>🔄 Meal &amp; Dinner Log</h2>
-    <div class="sub">Every logged meal powers the anti-boredom cooldowns.</div>
+    <h2>${t("logTitle")}</h2>
+    <div class="sub">${t("logSub")}</div>
     ${h.length ? h.map(x => `
       <div class="list-row">
         <div class="lr-main">
           <div class="lr-name">${x.persona === "student" ? "🎓" : "🍲"} ${esc(x.title)}</div>
-          <div class="lr-meta"><span>${x.persona === "student" ? "Student" : "Home Dinner"}</span>
-            ${x.protein ? `<span>protein: ${esc(x.protein)}</span>` : ""}
+          <div class="lr-meta"><span>${x.persona === "student" ? t("studentLbl") : t("homeLbl")}</span>
+            ${x.protein ? `<span>${t("proteinLbl")} ${esc(x.protein)}</span>` : ""}
             <span>${timeAgo(x.timestamp)}</span></div>
         </div>
-        <div class="lr-actions"><button class="del" data-action="del-history" data-id="${esc(x.id)}">Remove</button></div>
-      </div>`).join("") : '<div class="empty-note">Nothing logged yet. Decide something delicious first ✨</div>'}
+        <div class="lr-actions"><button class="del" data-action="del-history" data-id="${esc(x.id)}">${t("removeBtn")}</button></div>
+      </div>`).join("") : `<div class="empty-note">${t("nothingLogged")}</div>`}
   </div>
   <div class="card">
-    <h2>❄️ Active Cooldowns</h2>
-    <div class="sub">Automatically refreshed as time passes.</div>
-    ${cdR.length || recentProteins.length || cdS.length ? "" : '<div class="empty-note">No cooldowns — everything is fair game tonight.</div>'}
+    <h2>${t("cdTitle")}</h2>
+    <div class="sub">${t("cdSub")}</div>
+    ${cdR.length || recentProteins.length || cdS.length ? "" : `<div class="empty-note">${t("noCd")}</div>`}
     ${cdR.map(r => `<div class="list-row"><div class="lr-main">
       <div class="lr-name">🍛 ${esc(r.name)}</div>
-      <div class="lr-meta"><span class="cd-badge num">recipe cooldown · ${hoursLeft(r.lastCookedAt, RECIPE_CD_HOME)}h left (−60)</span></div>
+      <div class="lr-meta"><span class="cd-badge num">${t("cdRecipeFull")} ${hoursLeft(r.lastCookedAt, RECIPE_CD_HOME)}${t("cdLeft")}</span></div>
     </div></div>`).join("")}
     ${recentProteins.map(p => `<div class="list-row"><div class="lr-main">
       <div class="lr-name">🥚 ${esc(p.protein)}</div>
-      <div class="lr-meta"><span class="cd-badge num">protein rotation · ${hoursLeft(p.ts, PROTEIN_CD)}h left (−45)</span></div>
+      <div class="lr-meta"><span class="cd-badge num">${t("cdProteinFull")} ${hoursLeft(p.ts, PROTEIN_CD)}${t("cdProteinLeft")}</span></div>
     </div></div>`).join("")}
     ${cdS.map(it => `<div class="list-row"><div class="lr-main">
       <div class="lr-name">🎓 ${esc(it.name)}</div>
-      <div class="lr-meta"><span class="cd-badge num">recency cooldown · ${hoursLeft(it.lastEatenAt, RECIPE_CD_STUDENT)}h left (−60)</span></div>
+      <div class="lr-meta"><span class="cd-badge num">${t("cdRecencyFull")} ${hoursLeft(it.lastEatenAt, RECIPE_CD_STUDENT)}${t("cdLeft")}</span></div>
     </div></div>`).join("")}
   </div>
   <div class="card">
-    <h2>🔗 Zero-Backend Sync</h2>
-    <div class="sub">Move your setup between devices with a link or a JSON file. Nothing touches a server.</div>
+    <h2>${t("syncTitle")}</h2>
+    <div class="sub">${t("syncSub")}</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
-      <button class="btn btn-dark btn-sm" data-action="gen-link">🔗 Copy Share Link</button>
-      <button class="btn btn-ghost btn-sm" data-action="export-json">⬇️ Export .json</button>
-      <label class="btn btn-ghost btn-sm" style="cursor:pointer">⬆️ Import file
+      <button class="btn btn-dark btn-sm" data-action="gen-link">${t("genLink")}</button>
+      <button class="btn btn-ghost btn-sm" data-action="export-json">${t("exportJson")}</button>
+      <label class="btn btn-ghost btn-sm" style="cursor:pointer">${t("importFile")}
         <input type="file" id="import-file" accept=".json,application/json" style="display:none">
       </label>
     </div>
     <details class="editor">
-      <summary>📋 Paste JSON backup</summary>
+      <summary>📋 ${t("pasteJson")}</summary>
       <form data-form="import-paste">
-        <textarea name="json" placeholder='{"activePersona":"home", ...}' aria-label="Paste JSON backup"></textarea>
-        <button class="btn btn-primary btn-sm" type="submit" style="margin-top:10px">Restore from paste</button>
+        <textarea name="json" placeholder="${t("pastePlaceholder")}" aria-label="${t("pasteJson")}"></textarea>
+        <button class="btn btn-primary btn-sm" type="submit" style="margin-top:10px">${t("restorePaste")}</button>
       </form>
     </details>
   </div>
   <div class="card">
-    <h2>🧹 Danger Zone</h2>
-    <div class="sub">Reset everything back to the seed data.</div>
-    <button class="btn btn-danger btn-sm" data-action="reset-all">Reset all data</button>
+    <h2>${t("dangerTitle")}</h2>
+    <div class="sub">${t("dangerSub")}</div>
+    <button class="btn btn-danger btn-sm" data-action="reset-all">${t("resetAll")}</button>
   </div>`;
 }
 
@@ -1309,7 +1590,7 @@ function b64decode(b64){ return decodeURIComponent(escape(atob(b64))); }
 async function genShareLink(){
   const url = location.origin + location.pathname + "#data=" + b64encode(JSON.stringify(syncPayload()));
   const ok = await copyText(url);
-  toast(ok ? "🔗 Share link copied — open it on your phone" : "Copy failed; link is in the console", 3200);
+  toast(ok ? t("toastLinkOk") : (lang === "bm" ? "⚠️ Salinan gagal — pautan di console" : "⚠️ Copy failed — link is in the console"), 3200);
   if(!ok) console.log(url);
 }
 let pendingLinkData = null;
@@ -1332,7 +1613,7 @@ function applyLinkData(){
   history.replaceState(null, "", location.pathname);
   ui.session = null;
   render();
-  toast("📲 Link data applied to this device");
+  toast(t("toastLinkApplied"));
 }
 function exportJSON(){
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
@@ -1341,7 +1622,7 @@ function exportJSON(){
   a.download = "bitedecide-backup-" + new Date().toISOString().slice(0,10) + ".json";
   document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  toast("⬇️ Backup downloaded");
+  toast(t("toastExport"));
 }
 function importJSONText(txt, srcLabel){
   try{
@@ -1349,9 +1630,9 @@ function importJSONText(txt, srcLabel){
     if(!obj || typeof obj !== "object" || !(obj.homeRecipes || obj.studentItems)) throw new Error("missing fields");
     state = Object.assign(seed(), obj);
     save(); ui.session = null; render();
-    toast("✅ Restored from " + srcLabel);
+    toast(t("toastRestored") + " " + srcLabel);
   }catch(e){
-    toast("⚠️ That doesn't look like a BiteDecide backup");
+    toast(t("toastBadJson"));
   }
 }
 
@@ -1423,11 +1704,11 @@ document.addEventListener("click", ev => {
   }
   else if(a === "del-item"){
     state.studentItems = state.studentItems.filter(x => x.id !== btn.dataset.id); save(); render();
-    toast("Removed from pool");
+    toast(t("toastRemoved"));
   }
   else if(a === "del-recipe"){
     state.homeRecipes = state.homeRecipes.filter(x => x.id !== btn.dataset.id); save(); render();
-    toast("Recipe deleted");
+    toast(t("toastRecipeDel"));
   }
   else if(a === "edit-item"){
     const it = state.studentItems.find(x => x.id === btn.dataset.id);
@@ -1460,9 +1741,9 @@ document.addEventListener("click", ev => {
     history.replaceState(null, "", location.pathname);
   }
   else if(a === "reset-all"){
-    if(confirm("Reset ALL BiteDecide data on this device back to defaults?")){
+    if(confirm(lang === "bm" ? "Set semula SEMUA data BiteDecide pada peranti ini ke asalan?" : "Reset ALL BiteDecide data on this device back to defaults?")){
       state = seed(); ui.session = null; save(); render();
-      toast("♻️ Reset complete");
+      toast(t("toastReset"));
     }
   }
 });
@@ -1471,12 +1752,14 @@ function toggleSel(arr, v){
   if(i >= 0) arr.splice(i,1); else arr.push(v);
 }
 
-/* header persona + tabs */
+/* header persona + tabs + language */
 document.querySelectorAll(".persona-toggle button").forEach(b =>
   b.addEventListener("click", () => {
     state.activePersona = b.dataset.persona;
     ui.session = null; save(); render();
   }));
+document.querySelectorAll(".lang-toggle button").forEach(b =>
+  b.addEventListener("click", () => { if(b.dataset.lang !== lang) setLang(b.dataset.lang); }));
 document.querySelectorAll("nav.tabs button").forEach(b =>
   b.addEventListener("click", () => { ui.tab = b.dataset.tab; render(); }));
 $("#cta-main").addEventListener("click", () => state.activePersona === "student" ? doStudentSpin() : doHomeSpin());
@@ -1488,7 +1771,7 @@ document.addEventListener("change", ev => {
   if(el.id === "pin-select"){
     state.activePinKey = el.value;
     state.liveCoords = null;
-    ui.student.locStatus = "📍 Using pin: " + PINS[state.activePinKey].label;
+    ui.student.locStatus = t("stUsingPin") + " " + PINS[state.activePinKey].label;
     save();
     if(ui.student.entry !== "what" && !osmPool.length) discoverNearby(); else render();
   }
@@ -1547,7 +1830,7 @@ document.addEventListener("submit", ev => {
     if(existing) Object.assign(existing, obj);
     else state.studentItems.push(obj);
     save(); render();
-    toast(existing ? "✏️ Saved" : "➕ Added to pool");
+    toast(existing ? t("toastSaved") : t("toastAdded"));
   }
   else if(kind === "save-recipe"){
     const id = form.dataset.id;
@@ -1568,7 +1851,7 @@ document.addEventListener("submit", ev => {
     if(existing) Object.assign(existing, obj);
     else state.homeRecipes.push(obj);
     save(); render();
-    toast(existing ? "✏️ Recipe saved" : "➕ Recipe added");
+    toast(existing ? t("toastRecipeSaved") : t("toastRecipeAdded"));
   }
   else if(kind === "import-paste"){
     importJSONText(String(fd.get("json")||""), "pasted JSON");
@@ -1577,21 +1860,21 @@ document.addEventListener("submit", ev => {
 
 /* geolocation */
 async function useGPS(){
-  if(!navigator.geolocation){ ui.student.locStatus = "⚠️ GPS not supported — using campus pin"; render(); return; }
+  if(!navigator.geolocation){ ui.student.locStatus = t("stGpsNotSup"); render(); return; }
   ui.student.locLoading = true; ui.student.locStatus = "";
   render();
   navigator.geolocation.getCurrentPosition(
     pos => {
       state.liveCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       ui.student.locLoading = false;
-      ui.student.locStatus = "🛰️ GPS locked — discovering nearby food…";
+      ui.student.locStatus = t("stDiscovering");
       save();
       if(ui.student.entry !== "what") discoverNearby();
       else render();
     },
     err => {
       ui.student.locLoading = false;
-      ui.student.locStatus = "⚠️ " + (err.code === 1 ? "Permission denied — using campus pin" : "GPS unavailable — using campus pin");
+      ui.student.locStatus = err.code === 1 ? t("stGpsDenied") : t("stGpsUnavail");
       state.liveCoords = null;
       render();
     },
@@ -1608,8 +1891,8 @@ async function discoverNearby(){
   osmPool = places.filter(p => !existing.has(p.id));
   ui.student.locLoading = false;
   ui.student.locStatus = degraded
-    ? "⚠️ Overpass unreachable — showing cached & saved spots"
-    : (cached ? "📦 Loaded " + osmPool.length + " nearby spots (cached)" : "🌐 Found " + osmPool.length + " nearby spots");
+    ? t("stOverpassDown")
+    : (cached ? t("stCached") + " " + osmPool.length + " " + t("stNearbyCached") : t("stFound") + " " + osmPool.length + " " + t("stNearby"));
   render();
 }
 /* OSM places participate in the student pool */
@@ -1639,6 +1922,7 @@ buildStudentPool = function(){
 
 /* ---------------- Init ---------------- */
 checkHashLink();
+renderLangChrome();
 render();
 </script>
 </body>
