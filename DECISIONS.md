@@ -88,3 +88,30 @@ of the delegated listener matched `.lang-toggle button` (the old
 single-file class name) and silently swallowed every language click.
 **Decision:** selector is `.pill-toggle.lang button`; recorded so nobody
 "cleans up" the dual-class markup without checking the JS.
+
+---
+
+## D-07 · Official logo derivatives, adapted to the design system
+**Date:** 2026-12-05 · **Status:** Decided
+
+The official logo is a 2400×1792 cartoon illustration (a person weighing
+food choices, surrounded by dishes and question marks). To fit the
+Botanical Sage & Frosted Glass system, it is adapted rather than used raw:
+
+- **PWA icons (192/512):** square center-crop rendered as a circular badge
+  on a Deep Forest `#1E3A2F` disc with a Warm Honey `#E5A93B` ring — the
+  circle echoes the app's pill/chip shapes, and the two accents are brand
+  constants. Manifest declares the 512 badge as `maskable` (the forest
+  disc provides the required safe zone; no content sits near the edge).
+- **apple-touch-icon (180):** full-bleed square crop on the canvas color,
+  since iOS applies its own squircle mask.
+- **Header badge (88px PNG, rendered at 30px):** plain circular crop with
+  no ring — the forest header already supplies the dark surround; adding
+  a ring there would visually compete with the persona/language pills.
+- **Favicon:** the 192 badge replaces the previous 🍃 emoji SVG.
+
+The original `Gemini_Generated_Image_*.jpg` stays in the repo as the
+source-of-truth artwork; derivatives are generated with `sharp`
+(see the generation script in the commit history). A `node_modules`
+directory now exists locally for sharp — it is not committed (ignored) and
+is only needed if the derivatives are ever regenerated.

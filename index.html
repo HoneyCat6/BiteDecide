@@ -7,8 +7,8 @@
 <meta name="description" content="Decide what to eat or cook in 15 seconds. 100% client-side, no accounts, no API keys.">
 <meta name="theme-color" content="#1E3A2F">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍃</text></svg>">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@ if("serviceWorker" in navigator){
 
 <header class="app">
   <div class="header-row">
-    <div class="brand">🍃 BiteDecide <small data-i18n="brandSub">Calm Kitchen Planner</small></div>
+    <div class="brand"><img src="./icons/logo-badge.png" alt="" class="brand-logo"> BiteDecide <small data-i18n="brandSub">Calm Kitchen Planner</small></div>
     <div class="header-controls">
       <button class="icon-toggle" id="btn-theme" aria-label="Toggle dark mode" title="Dark / Light">🌙</button>
       <div class="pill-toggle lang" role="group" aria-label="Language">

@@ -4,7 +4,7 @@
    the Overpass API (with cache fallback). Versioned cache names.
    ===================================================================== */
 
-const APP_CACHE = "bitedecide-shell-v2";
+const APP_CACHE = "bitedecide-shell-v3";
 const API_CACHE = "bitedecide-api-v1";
 const APP_SHELL = [
   "./",
@@ -17,7 +17,11 @@ const APP_SHELL = [
   "./js/scoring.js",
   "./js/location.js",
   "./data/student-pack.json",
-  "./data/home-dinner-pack.json"
+  "./data/home-dinner-pack.json",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/apple-touch-icon.png",
+  "./icons/logo-badge.png"
 ];
 
 self.addEventListener("install", event => {
