@@ -1,0 +1,41 @@
+{
+  "pantryStaples": {
+    "proteins": ["Chicken", "Fish", "Beef", "Eggs", "Tofu", "Minced Pork", "Pork Ribs", "Canned Tuna"],
+    "veggies": ["Leafy Greens", "Broccoli", "Cabbage", "Tomato", "Cucumber", "Winter Melon", "Corn", "Carrot",
+                "Garlic & Ginger", "Soy Sauce", "Honey/Soy", "Rice", "Noodles", "Instant Noodles", "Bread", "Oats", "Milk", "Cheese", "Butter", "Mayo", "Banana", "Seaweed"]
+  },
+  "fridgeStarter": ["Fish", "Leafy Greens", "Garlic & Ginger", "Rice", "Eggs", "Soy Sauce"],
+  "useSoonStarter": ["Leafy Greens"],
+  "recipes": [
+    { "id": "hm-m1", "name": "Steamed Ginger Scallion Fish Fillet", "role": "main", "primaryProtein": "Fish", "method": "15m-express", "durationMins": 15, "taste": "light",
+      "ingredients": ["Fish", "Garlic & Ginger", "Soy Sauce"], "steps": "Top fish fillets with ginger; steam 8–10 mins; drizzle warm soy sauce and scallion oil.", "lastCookedAt": null },
+    { "id": "hm-m2", "name": "Honey Garlic Chicken Thighs", "role": "main", "primaryProtein": "Chicken", "method": "30m-weeknight", "durationMins": 30, "taste": "hearty",
+      "ingredients": ["Chicken", "Garlic & Ginger", "Honey/Soy"], "steps": "Sear chicken skin-side down 6 mins; flip, add honey-soy-garlic glaze, simmer 10 mins until sticky.", "lastCookedAt": null },
+    { "id": "hm-m3", "name": "One-Pot Chicken Rice", "role": "main", "primaryProtein": "Chicken", "method": "one-pot", "durationMins": 45, "taste": "hearty",
+      "ingredients": ["Chicken", "Rice", "Garlic & Ginger"], "steps": "Sauté garlic, add rice + broth + chicken pieces; cover and cook 20 mins, rest 10. Dinner + leftovers.", "lastCookedAt": null },
+    { "id": "hm-m4", "name": "Air-Fryer Chicken Wings", "role": "main", "primaryProtein": "Chicken", "method": "one-pot", "durationMins": 25, "taste": "mild",
+      "ingredients": ["Chicken", "Honey/Soy"], "steps": "Marinate wings in soy + honey 15 mins; air-fry 200°C for 14 mins, flip halfway. Kids devour these.", "lastCookedAt": null },
+    { "id": "hm-m5", "name": "Tomato Egg Stir-Fry", "role": "main", "primaryProtein": "Eggs", "method": "15m-express", "durationMins": 15, "taste": "mild",
+      "ingredients": ["Eggs", "Tomato"], "steps": "Scramble eggs set aside; soften tomatoes with a pinch of sugar; fold eggs back in. 15 minutes flat.", "lastCookedAt": null },
+    { "id": "hm-m6", "name": "Chinese Steamed Egg Custard", "role": "main", "primaryProtein": "Eggs", "method": "15m-express", "durationMins": 15, "taste": "mild",
+      "ingredients": ["Eggs", "Milk"], "steps": "Whisk 3 eggs with warm milk, strain, cover and steam on low 12 mins. Silky and kid-approved.", "lastCookedAt": null },
+    { "id": "hm-m7", "name": "Mapo Tofu", "role": "main", "primaryProtein": "Tofu", "method": "30m-weeknight", "durationMins": 30, "taste": "spicy",
+      "ingredients": ["Tofu", "Minced Pork", "Garlic & Ginger"], "steps": "Brown minced pork with garlic + doubanjiang; add cubed tofu, simmer 8 mins, thicken. Serve over rice.", "lastCookedAt": null },
+    { "id": "hm-m8", "name": "Silken Tofu with Soy-Scallion Sauce", "role": "main", "primaryProtein": "Tofu", "method": "15m-express", "durationMins": 10, "taste": "mild",
+      "ingredients": ["Tofu", "Soy Sauce"], "steps": "Steam silken tofu 5 mins; top with scallions, soy sauce, and hot oil. Laziest dinner in the book.", "lastCookedAt": null },
+    { "id": "hm-m9", "name": "Beef & Broccoli Stir-Fry", "role": "main", "primaryProtein": "Beef", "method": "30m-weeknight", "durationMins": 30, "taste": "hearty",
+      "ingredients": ["Beef", "Broccoli", "Soy Sauce"], "steps": "Velvet beef slices with cornstarch; blanch broccoli, stir-fry together with soy-garlic sauce. Better than takeout.", "lastCookedAt": null },
+    { "id": "hm-s1", "name": "Garlic Stir-Fried Leafy Greens", "role": "side", "primaryProtein": null, "method": "15m-express", "durationMins": 10, "taste": "light",
+      "ingredients": ["Leafy Greens", "Garlic & Ginger"], "steps": "Blazing-hot wok, flash-fry greens with smashed garlic 90 seconds. Don't overcook.", "lastCookedAt": null },
+    { "id": "hm-s2", "name": "Seaweed Egg Drop Soup", "role": "side", "primaryProtein": "Eggs", "method": "15m-express", "durationMins": 12, "taste": "light",
+      "ingredients": ["Eggs", "Seaweed"], "steps": "Boil broth with seaweed; drizzle beaten eggs in a thin stream, season, done.", "lastCookedAt": null },
+    { "id": "hm-s3", "name": "Blanched Broccoli w/ Oyster Sauce", "role": "side", "primaryProtein": null, "method": "15m-express", "durationMins": 10, "taste": "light",
+      "ingredients": ["Broccoli", "Soy Sauce"], "steps": "Blanch broccoli 3 mins until vivid green; drizzle oyster-style sauce and a little hot oil.", "lastCookedAt": null },
+    { "id": "hm-s4", "name": "Smashed Cucumber Salad", "role": "side", "primaryProtein": null, "method": "15m-express", "durationMins": 10, "taste": "light",
+      "ingredients": ["Cucumber", "Soy Sauce"], "steps": "Smash cucumbers, salt 10 mins, dress with soy + vinegar + sesame oil. Cold and crunchy.", "lastCookedAt": null },
+    { "id": "hm-s5", "name": "Corn & Carrot Pork Rib Soup", "role": "side", "primaryProtein": "Pork Ribs", "method": "weekend", "durationMins": 90, "taste": "light",
+      "ingredients": ["Pork Ribs", "Corn", "Carrot"], "steps": "Blanch ribs; simmer with corn + carrots 75 mins until sweet and golden. Weekend comfort.", "lastCookedAt": null },
+    { "id": "hm-s6", "name": "Winter Melon Broth", "role": "side", "primaryProtein": null, "method": "30m-weeknight", "durationMins": 35, "taste": "light",
+      "ingredients": ["Winter Melon", "Garlic & Ginger"], "steps": "Simmer winter melon cubes with ginger in broth 25 mins until translucent. Clean and calming.", "lastCookedAt": null }
+  ]
+}
