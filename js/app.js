@@ -315,20 +315,42 @@ function studentDecideHTML(){
 function homeDecideHTML(){
   const fridgeSet = new Set(state.fridgeItems);
   const useSoonSet = new Set(state.useSoonItems);
-  const chipGroup = items => items.map(i =>
+  // dropdown options: not-yet-in-fridge ingredients per category
+  const ddOptions = items => items
+    .filter(i => !fridgeSet.has(i))
+    .map(i => `<option value="${esc(i)}">${esc(i)}</option>`).join("");
+  // selected items stay as compact chips with 🔥 + remove
+  const pickedChips = state.fridgeItems.map(i =>
     `<span class="chip-wrap">
-      <button class="chip" data-action="toggle-fridge" data-v="${esc(i)}" aria-checked="${fridgeSet.has(i)}">${esc(i)}</button>
-      ${fridgeSet.has(i) ? `<button class="flame" data-action="toggle-usesoon" data-v="${esc(i)}" aria-checked="${useSoonSet.has(i)}" title="${t("usesUseSoon")} 🔥">🔥</button>` : ""}
+      <button class="chip" data-action="toggle-fridge" data-v="${esc(i)}" aria-checked="true" title="${t("removeBtn")}">${esc(i)}</button>
+      <button class="flame usesoon" data-action="toggle-usesoon" data-v="${esc(i)}" aria-checked="${useSoonSet.has(i)}" title="${t("usesUseSoon")}" aria-label="${t("usesUseSoon")}: ${esc(i)}">🔥</button>
+      <button class="chip-x" data-action="toggle-fridge" data-v="${esc(i)}" title="${t("removeBtn")}" aria-label="${t("removeBtn")}: ${esc(i)}">✕</button>
     </span>`).join("");
   const mainsCount = buildHomePool(state, homeFilters(), "main").length;
   return `
   <div class="card">
     <h2>${t("fridgeTitle")}</h2>
     <div class="sub">${t("fridgeSub")}</div>
-    <div class="section-label">${t("catProteins")}</div>
-    <div class="chip-grid">${chipGroup(ING_CATALOG.proteins)}</div>
-    <div class="section-label">${t("catVeggies")}</div>
-    <div class="chip-grid">${chipGroup(ING_CATALOG.veggies)}</div>
+    <div class="field-row">
+      <div class="field">
+        <label for="fridge-protein-select">${t("catProteins")}</label>
+        <select id="fridge-protein-select" data-fridge-add="protein">
+          <option value="">${t("fridgePick")}</option>
+          ${ddOptions(ING_CATALOG.proteins)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="fridge-veggie-select">${t("catVeggies")}</label>
+        <select id="fridge-veggie-select" data-fridge-add="veggie">
+          <option value="">${t("fridgePick")}</option>
+          ${ddOptions(ING_CATALOG.veggies)}
+        </select>
+      </div>
+    </div>
+    <div class="section-label">${t("inFridge")}</div>
+    ${pickedChips
+      ? `<div class="chip-grid">${pickedChips}</div>`
+      : `<div class="empty-note">${t("fridgeEmpty")}</div>`}
     <div class="switch-row" style="margin-top:12px">
       <span><span class="lbl">${t("useSoonTitle")}</span>
         <span class="desc">${t("useSoonDesc")}</span></span>
@@ -909,7 +931,17 @@ $("#cta-bracket").addEventListener("click", startBracket);
 /* selects + file import (delegated change) */
 document.addEventListener("change", ev => {
   const el = ev.target;
-  if(el.id === "pin-select"){
+  if(el.dataset && el.dataset.fridgeAdd){ // fridge ingredient dropdowns
+    const v = el.value;
+    if(v && !state.fridgeItems.includes(v)){
+      state.fridgeItems.push(v);
+      saveState(state);
+      render();
+    }else if(!v){
+      render(); // placeholder re-selected after a re-render
+    }
+  }
+  else if(el.id === "pin-select"){
     state.activePinKey = el.value;
     state.liveCoords = null;
     ui.student.locStatus = t("stUsingPin") + " " + PINS[state.activePinKey].label;

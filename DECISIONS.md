@@ -115,3 +115,31 @@ source-of-truth artwork; derivatives are generated with `sharp`
 (see the generation script in the commit history). A `node_modules`
 directory now exists locally for sharp — it is not committed (ignored) and
 is only needed if the derivatives are ever regenerated.
+
+---
+
+## D-08 · Fridge check-in uses dropdown selects, not chip grids
+**Date:** 2026-12-05 · **Status:** Decided
+
+User request: the Proteins / Veggies & Pantry Staples chip grids (8 + 22
+buttons, two dense rows) were replaced with dropdown selects.
+
+**Decision:** each category renders a `<select>` whose options list only
+ingredients *not yet* in the fridge ("Add an ingredient…" placeholder).
+Choosing an option moves the ingredient into a compact "In the fridge"
+chip row, where each picked chip carries its own 🔥 Use-Soon toggle and
+✕ remove button (the chip itself also removes on tap). After every change
+the dropdowns re-render with the remaining options.
+
+**Rationale:** 30 chips pushed the actual decision funnel (method/taste/
+format) below the fold; two selects keep the card at a glanceable height
+while the picked row preserves one-tap access to the two per-item actions
+the scoring engine actually uses (fridge membership, Use-Soon flag).
+
+**Details recorded:**
+- The per-item buttons use distinct classes (`.flame.usesoon`,
+  `.chip-x`) instead of reusing `.flame` — the base `.flame` class is
+  `display:none` unless checked, which previously hid the remove button.
+- Dropdowns are wired via the delegated `change` listener
+  (`data-fridge-add`), consistent with the pin/radius selects.
+- BM strings added: `fridgePick`, `inFridge`, `fridgeEmpty`.

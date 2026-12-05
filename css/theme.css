@@ -132,6 +132,15 @@ html[data-theme="dark"] .chip{background:rgba(255,255,255,.06)}
   align-items:center;justify-content:center;
 }
 .flame[aria-checked="true"]{display:inline-flex;background:var(--terra);color:#fff}
+/* picked-ingredient row buttons: always visible */
+.flame.usesoon{display:inline-flex;background:rgba(200,90,50,.1);color:var(--terra);border:1px solid rgba(200,90,50,.3)}
+.flame.usesoon[aria-checked="true"]{background:var(--terra);color:#fff}
+.chip-x{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:36px;min-height:36px;padding:6px 9px;border-radius:999px;
+  background:rgba(200,90,50,.1);color:var(--terra);border:1px solid rgba(200,90,50,.3);
+  font-size:.72rem;
+}
 .chip-wrap{display:inline-flex;align-items:center}
 .chip-wrap .chip{border-top-right-radius:2px;border-bottom-right-radius:2px}
 
