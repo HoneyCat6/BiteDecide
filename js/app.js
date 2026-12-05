@@ -1,7 +1,7 @@
 /* =====================================================================
    BiteDecide — app.js
    UI state controller, delegated event listeners, screen routing,
-   dark-mode toggle. Imports the engine modules and renders screens.
+   Imports the engine modules and renders screens.
    ===================================================================== */
 
 import { t, setLang, renderLangChrome, i18nState } from "./i18n.js";
@@ -23,8 +23,6 @@ let ING_CATALOG = { proteins: [], veggies: [] };
 
 const ui = {
   tab: "decide",
-  theme: localStorage.getItem("bitedecide_theme") ||
-    (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
   student: { entry: "what", effortSel: [], budgetSel: [], vibeSel: [], radius: 1000, locStatus: "", locLoading: false },
   home: { methodSel: [], tasteSel: [], format: "set" },
   session: null, // { persona, vetoedIds, result, bracket, vetoOpen }
@@ -86,19 +84,6 @@ const TASTES = [
   { v:"light",  key:"tLight" },  { v:"hearty", key:"tHearty" }
 ];
 const PROTEIN_OPTIONS = ["Chicken","Fish","Beef","Eggs","Tofu","Minced Pork","Pork Ribs","Pork","Lamb","Seafood"];
-
-/* ---------------- theme ---------------- */
-
-function applyTheme(){
-  document.documentElement.setAttribute("data-theme", ui.theme);
-  const btn = $("#btn-theme");
-  if(btn) btn.textContent = ui.theme === "dark" ? "☀️" : "🌙";
-}
-function toggleTheme(){
-  ui.theme = ui.theme === "dark" ? "light" : "dark";
-  try{ localStorage.setItem("bitedecide_theme", ui.theme); }catch(e){}
-  applyTheme();
-}
 
 /* ---------------- session & decisions ---------------- */
 
@@ -781,7 +766,6 @@ document.addEventListener("click", ev => {
     ui.session = null; saveState(state); render();
   }
   else if(a === "tab"){ ui.tab = btn.dataset.tab; render(); }
-  else if(a === "toggle-theme"){ toggleTheme(); }
 
   /* student funnel */
   else if(a === "student-entry"){
@@ -911,7 +895,7 @@ document.addEventListener("click", ev => {
 });
 
 document.addEventListener("click", ev => {
-  const b = ev.target.closest(".pill-toggle button[data-persona], .pill-toggle.lang button, nav.tabs button, #btn-theme");
+  const b = ev.target.closest(".pill-toggle button[data-persona], .pill-toggle.lang button, nav.tabs button");
   if(!b) return;
   if(b.dataset.persona){
     state.activePersona = b.dataset.persona;
@@ -920,8 +904,6 @@ document.addEventListener("click", ev => {
     if(b.dataset.lang !== i18nState.lang){ setLang(b.dataset.lang); render(); }
   }else if(b.dataset.tab){
     ui.tab = b.dataset.tab; render();
-  }else if(b.id === "btn-theme"){
-    toggleTheme();
   }
 });
 
@@ -1050,7 +1032,6 @@ document.addEventListener("submit", ev => {
   state = loadState();
   ui.student.radius = state.radiusMeters || 1000;
   pruneOverpassCache();
-  applyTheme();
   renderLangChrome();
   const link = readHashLink();
   if(link){

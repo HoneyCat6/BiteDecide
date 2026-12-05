@@ -143,3 +143,27 @@ the scoring engine actually uses (fridge membership, Use-Soon flag).
 - Dropdowns are wired via the delegated `change` listener
   (`data-fridge-add`), consistent with the pin/radius selects.
 - BM strings added: `fridgePick`, `inFridge`, `fridgeEmpty`.
+
+---
+
+## D-09 · Dark mode removed entirely
+**Date:** 2026-12-05 · **Status:** Decided
+
+User request. The optional sun/moon header toggle and the entire dark
+theme are deleted rather than disabled:
+
+- `index.html`: `#btn-theme` button removed from the header.
+- `js/app.js`: `ui.theme`, `applyTheme()`, `toggleTheme()`, the
+  `prefers-color-scheme` detection, the `bitedecide_theme` localStorage
+  key, and both click-handler branches are gone. The app no longer sets
+  any `data-theme` attribute.
+- `css/theme.css`: the `html[data-theme="dark"]` token block and all 14
+  dark-surface override rules deleted; the unused `.icon-toggle` style
+  and the body theme-transition are also removed.
+
+The app now renders exclusively in the light Botanical Sage & Frosted
+Glass palette (spec §1's core colors). Note: `manifest.json`
+`theme_color` (#1E3A2F) is the browser-chrome color, not app theming —
+it stays. The `prefers-reduced-motion` media query is unrelated and
+stays. Note: `.btn-dark` is a sage-green button style, unrelated to dark
+mode — it stays despite the name.
